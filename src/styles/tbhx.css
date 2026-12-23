@@ -1,0 +1,264 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* ==========================================================================
+   BASE & RESET
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-black);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: var(--color-bg-light);
+  color: var(--color-black);
+  letter-spacing: 0.03em;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.scroll-locked {
+  overflow: hidden !important;
+}
+
+.u-font-oswald {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+}
+
+.u-font-roboto {
+  font-family: var(--font-mono-ui);
+}
+
+/* ==========================================================================
+   SKEW UTILITIES (TBHX SIGNATURE GEOMETRY)
+   ========================================================================== */
+.u-bg-skew {
+  transform: skewX(var(--skew-pill));
+}
+.u-bg-skew > * {
+  transform: skewX(calc(var(--skew-pill) * -1));
+  display: inline-block;
+}
+
+.u-list-skew {
+  transform: skewX(var(--skew-list));
+}
+
+/* Skewed Parallelogram Prewedding Cards (exact -36.4deg angle on desktop) */
+.tbhx-roster-card {
+  position: relative;
+  transform: skewX(-24deg);
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+}
+
+@media (min-width: 1024px) {
+  .tbhx-roster-card {
+    transform: skewX(var(--skew-roster));
+  }
+  .tbhx-roster-card-inner {
+    transform: skewX(var(--skew-roster-counter)) scale(1.28);
+  }
+  .tbhx-roster-label {
+    transform: skewX(var(--skew-roster-counter));
+  }
+}
+
+@media (max-width: 1023px) {
+  .tbhx-roster-card {
+    transform: skewX(-14deg);
+  }
+  .tbhx-roster-card-inner {
+    transform: skewX(14deg) scale(1.16);
+  }
+  .tbhx-roster-label {
+    transform: skewX(14deg);
+  }
+}
+
+@media (max-width: 639px) {
+  .tbhx-roster-card {
+    transform: skewX(-8deg);
+  }
+  .tbhx-roster-card-inner {
+    transform: skewX(8deg) scale(1.1);
+  }
+  .tbhx-roster-label {
+    transform: skewX(8deg);
+  }
+}
+
+.tbhx-roster-card:hover {
+  transform: skewX(-24deg) translateY(-8px) scale(1.03);
+  z-index: 15;
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.38);
+}
+
+@media (min-width: 1024px) {
+  .tbhx-roster-card:hover {
+    transform: skewX(var(--skew-roster)) translateY(-8px) scale(1.04);
+  }
+}
+
+/* ==========================================================================
+   GLITCH MONOGRAM ANIMATION (inspired by top.js glitch())
+   ========================================================================== */
+.tbhx-glitch {
+  position: relative;
+  display: inline-block;
+}
+
+.tbhx-glitch.is-glitching::before,
+.tbhx-glitch.is-glitching::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tbhx-glitch.is-glitching::before {
+  color: #00f0ff;
+  transform: translate(-3px, -1px);
+  clip-path: inset(12% 0 58% 0);
+  opacity: 0.85;
+  animation: glitchSliceA 0.34s steps(2, end);
+}
+
+.tbhx-glitch.is-glitching::after {
+  color: var(--color-red03);
+  transform: translate(3px, 1px);
+  clip-path: inset(56% 0 14% 0);
+  opacity: 0.85;
+  animation: glitchSliceB 0.34s steps(2, end);
+}
+
+@keyframes glitchSliceA {
+  0% { clip-path: inset(8% 0 68% 0); transform: translate(-4px, 0); }
+  35% { clip-path: inset(44% 0 22% 0); transform: translate(5px, -2px); }
+  70% { clip-path: inset(18% 0 54% 0); transform: translate(-2px, 1px); }
+  100% { clip-path: inset(0 0 100% 0); transform: translate(0, 0); }
+}
+
+@keyframes glitchSliceB {
+  0% { clip-path: inset(62% 0 12% 0); transform: translate(4px, 1px); }
+  35% { clip-path: inset(16% 0 62% 0); transform: translate(-5px, 2px); }
+  70% { clip-path: inset(48% 0 18% 0); transform: translate(3px, -1px); }
+  100% { clip-path: inset(100% 0 0 0); transform: translate(0, 0); }
+}
+
+/* ==========================================================================
+   ANIMATED SVG X-STROKE BACKDROP (.p-stc strokeAnim)
+   ========================================================================== */
+.tbhx-stroke-path {
+  stroke-dasharray: 2200;
+  stroke-dashoffset: 2200;
+  animation: strokeAnim 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.tbhx-stroke-path-delay {
+  stroke-dasharray: 2200;
+  stroke-dashoffset: 2200;
+  animation: strokeAnim 3.6s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+}
+
+@keyframes strokeAnim {
+  0% {
+    stroke-dashoffset: 2200;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ==========================================================================
+   HALFTONE DOT PATTERN (Character Detail & Video Backdrop)
+   ========================================================================== */
+.tbhx-halftone {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.25px, transparent 1.25px);
+  background-size: 9px 9px;
+}
+
+.tbhx-halftone-dark {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.1) 1.1px, transparent 1.1px);
+  background-size: 10px 10px;
+}
+
+/* ==========================================================================
+   CUSTOM CURSOR (Desktop Fine Pointer Only)
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  .tbhx-cursor-ring-spin {
+    animation: cursorSpin 10s linear infinite;
+  }
+}
+
+@keyframes cursorSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   KEN BURNS & FILM REEL MOTION FOR PREWEDDING VIDEO PLACEHOLDER
+   ========================================================================== */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.tbhx-ken-burns {
+  animation: kenBurnsSlow 18s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   VERTICAL HUD TEXT
+   ========================================================================== */
+.tbhx-vertical-rl {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* ==========================================================================
+   CUSTOM SCROLLBAR
+   ========================================================================== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0d0d;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-red03);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-red01);
+}
+
+/* ==========================================================================
+   ACCESSIBILITY: REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

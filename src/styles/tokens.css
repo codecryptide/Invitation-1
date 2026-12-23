@@ -1,0 +1,68 @@
+/* ==========================================================================
+   BARA × SETIANI — TO BE HERO X INSPIRED DESIGN TOKENS
+   Ubah warna utama di blok :root di bawah untuk menyesuaikan tema warna kapan saja.
+   ========================================================================== */
+
+:root {
+  /* Core TBHX Bold Brand Palette */
+  --color-red01: #ff4040;      /* Primary accent: section headers, date badges, intro highlights */
+  --color-red02: #ed2215;      /* Hover red / secondary intensity */
+  --color-red03: #ff211e;      /* Brand vivid red: vis1 Hero backdrop, #prewedding band & X-shards */
+  --color-crimson: #9c2511;    /* vis3 deep crimson formal backdrop */
+
+  /* Surfaces & Neutrals */
+  --color-bg-light: #f4f4f4;   /* Light editorial surface */
+  --color-bg-shadow: #ededed;  /* Subtle light shadow tint */
+  --color-black: #000000;      /* Pure high-contrast black */
+  --color-dark-ui: #141414;    /* Modals & elevated dark panels */
+  --color-white: #ffffff;      /* Pure white */
+
+  /* Translucent Borders & Overlays */
+  --border-light-40: rgba(255, 255, 255, 0.4);
+  --border-light-60: rgba(255, 255, 255, 0.6);
+  --overlay-dark-40: rgba(0, 0, 0, 0.4);
+  --overlay-dark-80: rgba(0, 0, 0, 0.82);
+  --overlay-dark-92: rgba(0, 0, 0, 0.92);
+
+  /* 10 Moment / Gallery Accent Tokens (mirroring tbhx.net's 10 Hero color tokens) */
+  --moment-01: #eaf4fc;
+  --moment-02: #f8e58c;
+  --moment-03: #ff211e;
+  --moment-04: #fcc800;
+  --moment-05: #ff9933;
+  --moment-06: #eb6ea0;
+  --moment-07: #00fa9a;
+  --moment-08: #f5b2ac;
+  --moment-09: #008db7;
+  --moment-10: #fdd35c;
+
+  /* Typography */
+  --font-display: "Oswald", "Noto Sans JP", sans-serif;
+  --font-body: "Plus Jakarta Sans", "Noto Sans JP", sans-serif;
+  --font-mono-ui: "Roboto", "Oswald", sans-serif;
+
+  /* Fluid Scaling Token (from tbhx.net) */
+  --vw-min: 1200;
+
+  /* Signature TBHX Geometry Angles */
+  --skew-roster: -36.4deg;
+  --skew-roster-counter: 36.4deg;
+  --skew-pill: -25deg;
+  --skew-list: -10deg;
+
+  /* Strict Z-Index Layering (fixes tbhx.net menu vs iframe overlap bug) */
+  --z-bg-stroke: 1;
+  --z-content: 10;
+  --z-hud: 100;
+  --z-drawer: 150;
+  --z-hud-top: 175;
+  --z-modal: 220;
+  --z-preloader: 300;
+  --z-cursor: 400;
+}
+
+@media screen and (max-width: 768px) {
+  :root {
+    --vw-min: 750;
+  }
+}
