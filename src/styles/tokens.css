@@ -1,47 +1,44 @@
 /* ==========================================================================
-   BARA × SETIANI — TO BE HERO X INSPIRED DESIGN TOKENS
-   Ubah warna utama di blok :root di bawah untuk menyesuaikan tema warna kapan saja.
+   BARA × SETIANI — BLACK × METALLIC GOLD × RED SABER (2.5D TBHX EDITION)
+   Ubah token warna di :root untuk menyesuaikan nuansa secara global.
    ========================================================================== */
 
 :root {
-  /* Core TBHX Bold Brand Palette */
-  --color-red01: #ff4040;      /* Primary accent: section headers, date badges, intro highlights */
-  --color-red02: #ed2215;      /* Hover red / secondary intensity */
-  --color-red03: #ff211e;      /* Brand vivid red: vis1 Hero backdrop, #prewedding band & X-shards */
-  --color-crimson: #9c2511;    /* vis3 deep crimson formal backdrop */
+  /* Core Obsidian Black Surfaces */
+  --color-obsidian: #060608;
+  --color-obsidian-mid: #0c0c10;
+  --color-obsidian-card: #111117;
+  --color-obsidian-elevated: #171720;
 
-  /* Surfaces & Neutrals */
-  --color-bg-light: #f4f4f4;   /* Light editorial surface */
-  --color-bg-shadow: #ededed;  /* Subtle light shadow tint */
-  --color-black: #000000;      /* Pure high-contrast black */
-  --color-dark-ui: #141414;    /* Modals & elevated dark panels */
-  --color-white: #ffffff;      /* Pure white */
+  /* Imperial Metallic Gold Palette */
+  --color-gold-bright: #faebb2;
+  --color-gold: #d4af37;
+  --color-gold-warm: #e5c158;
+  --color-gold-deep: #99731e;
+  --color-gold-border: rgba(212, 175, 55, 0.34);
+  --color-gold-faint: rgba(212, 175, 55, 0.12);
 
-  /* Translucent Borders & Overlays */
-  --border-light-40: rgba(255, 255, 255, 0.4);
-  --border-light-60: rgba(255, 255, 255, 0.6);
-  --overlay-dark-40: rgba(0, 0, 0, 0.4);
-  --overlay-dark-80: rgba(0, 0, 0, 0.82);
-  --overlay-dark-92: rgba(0, 0, 0, 0.92);
+  /* Red Saber Laser Plasma Palette */
+  --color-saber-core: #ffe4e6;
+  --color-saber: #ff1a24;
+  --color-saber-hot: #ff3340;
+  --color-saber-deep: #a80010;
+  --color-saber-crimson: #2a0409;
+  --shadow-saber-sm: 0 0 10px rgba(255, 26, 36, 0.65), 0 0 24px rgba(255, 26, 36, 0.28);
+  --shadow-saber-lg: 0 0 14px rgba(255, 26, 36, 0.85), 0 0 36px rgba(255, 26, 36, 0.45), 0 0 64px rgba(168, 0, 16, 0.35);
+  --shadow-gold-sm: 0 0 14px rgba(212, 175, 55, 0.32);
 
-  /* 10 Moment / Gallery Accent Tokens (mirroring tbhx.net's 10 Hero color tokens) */
-  --moment-01: #eaf4fc;
-  --moment-02: #f8e58c;
-  --moment-03: #ff211e;
-  --moment-04: #fcc800;
-  --moment-05: #ff9933;
-  --moment-06: #eb6ea0;
-  --moment-07: #00fa9a;
-  --moment-08: #f5b2ac;
-  --moment-09: #008db7;
-  --moment-10: #fdd35c;
+  /* Crisp Neutrals */
+  --color-ivory: #f6f1e6;
+  --color-white: #ffffff;
+  --color-muted: rgba(246, 241, 230, 0.72);
 
   /* Typography */
   --font-display: "Oswald", "Noto Sans JP", sans-serif;
   --font-body: "Plus Jakarta Sans", "Noto Sans JP", sans-serif;
   --font-mono-ui: "Roboto", "Oswald", sans-serif;
 
-  /* Fluid Scaling Token (from tbhx.net) */
+  /* Fluid Scaling Token */
   --vw-min: 1200;
 
   /* Signature TBHX Geometry Angles */
@@ -50,8 +47,9 @@
   --skew-pill: -25deg;
   --skew-list: -10deg;
 
-  /* Strict Z-Index Layering (fixes tbhx.net menu vs iframe overlap bug) */
+  /* Strict Z-Index Layering */
   --z-bg-stroke: 1;
+  --z-particles: 2;
   --z-content: 10;
   --z-hud: 100;
   --z-drawer: 150;

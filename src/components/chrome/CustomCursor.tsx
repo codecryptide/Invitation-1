@@ -31,9 +31,8 @@ export function CustomCursor() {
     };
 
     const tick = () => {
-      // Smooth lerp inspired by tbhx.net TweenMax delay=10 cursor loop
-      pos.x += (mouse.x - pos.x) * 0.16;
-      pos.y += (mouse.y - pos.y) * 0.16;
+      pos.x += (mouse.x - pos.x) * 0.17;
+      pos.y += (mouse.y - pos.y) * 0.17;
       if (cursorRef.current) {
         gsap.set(cursorRef.current, { x: pos.x, y: pos.y });
       }
@@ -54,25 +53,23 @@ export function CustomCursor() {
     <div
       ref={cursorRef}
       style={{ zIndex: 'var(--z-cursor)' as unknown as number }}
-      className="fixed top-0 left-0 pointer-events-none -translate-x-1/2 -translate-y-1/2 mix-blend-difference hidden md:flex items-center justify-center"
+      className="fixed top-0 left-0 pointer-events-none -translate-x-1/2 -translate-y-1/2 hidden md:flex items-center justify-center"
       aria-hidden="true"
     >
       {mode === 'play' ? (
-        <div className="relative w-[110px] h-[110px] flex items-center justify-center">
-          <svg
-            viewBox="0 0 110 110"
-            className="w-full h-full tbhx-cursor-ring-spin"
-          >
+        <div className="relative w-[116px] h-[116px] flex items-center justify-center drop-shadow-[0_0_16px_rgba(255,26,36,0.8)]">
+          <svg viewBox="0 0 116 116" className="w-full h-full tbhx-cursor-ring-spin">
             <defs>
               <path
                 id="cursorPlayRing"
-                d="M 55, 55 m -41, 0 a 41,41 0 1,1 82,0 a 41,41 0 1,1 -82,0"
+                d="M 58, 58 m -43, 0 a 43,43 0 1,1 86,0 a 43,43 0 1,1 -86,0"
               />
             </defs>
-            <circle cx="55" cy="55" r="52" fill="none" stroke="#ffffff" strokeWidth="1.2" opacity="0.6" />
+            <circle cx="58" cy="58" r="54" fill="rgba(6,6,8,0.65)" stroke="#ff1a24" strokeWidth="1.6" />
+            <circle cx="58" cy="58" r="48" fill="none" stroke="#d4af37" strokeWidth="0.9" strokeDasharray="4 4" />
             <text
-              fill="#ffffff"
-              fontSize="9.5"
+              fill="#faebb2"
+              fontSize="9.2"
               fontFamily="Oswald, sans-serif"
               letterSpacing="3.4"
             >
@@ -86,19 +83,26 @@ export function CustomCursor() {
             style={{
               borderTop: '9px solid transparent',
               borderBottom: '9px solid transparent',
-              borderLeft: '16px solid #ffffff',
+              borderLeft: '16px solid #ff1a24',
+              filter: 'drop-shadow(0 0 8px #ff1a24)',
             }}
           />
         </div>
       ) : (
         <div
-          className={`rounded-full border border-white transition-all duration-200 flex items-center justify-center ${
+          className={`rounded-full transition-all duration-200 flex items-center justify-center ${
             mode === 'interactive'
-              ? 'w-12 h-12 bg-white/15 scale-110'
-              : 'w-7 h-7 bg-transparent'
+              ? 'w-12 h-12 border-2 border-[#ff1a24] bg-[#ff1a24]/15 shadow-[0_0_18px_rgba(255,26,36,0.7)] scale-110'
+              : 'w-7 h-7 border border-[#d4af37]/80 bg-transparent shadow-[0_0_10px_rgba(212,175,55,0.4)]'
           }`}
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-white" />
+          <span
+            className={`w-1.5 h-1.5 rounded-full transition-colors ${
+              mode === 'interactive'
+                ? 'bg-[#ffe4e6] shadow-[0_0_8px_#ff1a24]'
+                : 'bg-[#d4af37]'
+            }`}
+          />
         </div>
       )}
     </div>

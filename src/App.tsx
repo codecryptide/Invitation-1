@@ -13,6 +13,9 @@ import { CoupleFamilySection } from './components/sections/CoupleFamilySection';
 import { MomentsRosterSection } from './components/sections/MomentsRosterSection';
 import { RsvpWishesSection } from './components/sections/RsvpWishesSection';
 import { AnimatedStrokeBg } from './components/ui/AnimatedStrokeBg';
+import { AmbientParticles25D } from './components/ui/AmbientParticles25D';
+import { SaberTickerRibbon } from './components/ui/SaberTickerRibbon';
+import { TrustValueHud } from './components/ui/TrustValueHud';
 import { StoryTimelineModal } from './components/modals/StoryTimelineModal';
 import { CommentModal } from './components/modals/CommentModal';
 import { GiftModal } from './components/modals/GiftModal';
@@ -42,7 +45,6 @@ export default function App() {
   const [activeNote, setActiveNote] = useState<SpecialNoteItem | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
-  // Parse personalized guest name from URL (?to=Budi+Santoso or ?guest=...)
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const to = params.get('to') || params.get('guest');
@@ -51,7 +53,6 @@ export default function App() {
     }
   }, []);
 
-  // Sync <html lang>, body theme class, and <meta name="theme-color">
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
@@ -60,7 +61,7 @@ export default function App() {
     const theme = WEDDING_DATA.heroThemes.find((t) => t.id === activeThemeId);
     if (!theme) return;
 
-    document.body.className = `theme-${activeThemeId}`;
+    document.body.className = `theme-${activeThemeId} bg-[#060608] text-[#f6f1e6]`;
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
       metaTheme.setAttribute('content', theme.metaThemeColor);
@@ -72,7 +73,6 @@ export default function App() {
     }
   }, [activeThemeId]);
 
-  // IntersectionObserver scroll-spy matching tbhx.net (`rootMargin: '-10px 0px -65%'`)
   useEffect(() => {
     const ids = ['fv', 'prewedding', 'schedule', 'story', 'couple', 'moments', 'rsvp'];
     const elements = ids
@@ -131,11 +131,14 @@ export default function App() {
   }, [locale, showToast]);
 
   return (
-    <div className="relative min-h-screen bg-[#f4f4f4] text-black selection:bg-[#ff211e] selection:text-white">
+    <div className="relative min-h-screen bg-[#060608] text-[#f6f1e6] selection:bg-[#ff1a24] selection:text-white">
+      {/* 2.5D Floating Gold Dust & Red Saber Sparks Canvas */}
+      <AmbientParticles25D />
+
       {/* Opening Curtain Preloader */}
       <Preloader locale={locale} guestName={guestName} onEnter={handleEnterInvitation} />
 
-      {/* Desktop Invert Blend Custom Cursor */}
+      {/* Desktop Gold × Red Saber Precision Cursor */}
       <CustomCursor />
 
       {/* Fixed HUD Chrome & Full-Screen Drawer */}
@@ -153,8 +156,8 @@ export default function App() {
         onShare={handleShare}
       />
 
-      <main>
-        {/* 1. HERO STAGE + 4-THEME PNG VISUAL SELECTER */}
+      <main className="relative z-10">
+        {/* 1. 5-PLANE 2.5D HERO STAGE + 4-THEME VISUAL SELECTOR */}
         <HeroStage
           locale={locale}
           activeThemeId={activeThemeId}
@@ -163,18 +166,23 @@ export default function App() {
           onShare={handleShare}
         />
 
+        {/* TBHX Kinetic Ticker Ribbon */}
+        <SaberTickerRibbon variant="gold" />
+
         {/* 2. PREWEDDING VIDEO BAND + FULLSCREEN FILM MODAL */}
         <PreweddingVideoBand locale={locale} onShare={handleShare} />
 
-        {/* 3–6. LIGHT EDITORIAL ZONE (.p-subin) OVER ANIMATED SVG X-STROKE BACKDROP */}
-        <div className="relative overflow-hidden bg-[#f4f4f4]">
+        {/* 3–6. OBSIDIAN ARCHITECTURAL GRID ZONE WITH SCROLL-SCRUBBED RED SABER + GOLD X-STROKES */}
+        <div className="relative overflow-hidden tbhx-obsidian-grid">
           <AnimatedStrokeBg />
           <ScheduleSection locale={locale} />
+          <TrustValueHud locale={locale} />
           <StorySection
             locale={locale}
             onOpenStoryTimeline={() => setStoryModalOpen(true)}
           />
           <CoupleFamilySection locale={locale} onOpenNote={setActiveNote} />
+          <SaberTickerRibbon variant="saber" />
           <MomentsRosterSection locale={locale} />
         </div>
 
@@ -211,7 +219,7 @@ export default function App() {
         <div
           role="status"
           style={{ zIndex: 'var(--z-modal)' as unknown as number }}
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-black border-2 border-[#ff211e] text-white px-6 py-3 u-font-oswald text-xs tracking-[0.22em] shadow-2xl"
+          className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#08080c] border-2 border-[#ff1a24] text-[#faebb2] px-6 py-3 u-font-oswald text-xs tracking-[0.22em] shadow-[0_0_24px_rgba(255,26,36,0.55)]"
         >
           {toastMsg}
         </div>

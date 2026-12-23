@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import { Send, CheckCircle2, Gift, Users, Heart } from 'lucide-react';
 import { InitialWish, Locale, WEDDING_DATA } from '../../data/wedding';
 import { SectionHeader } from '../ui/SectionHeader';
+import { Tilt25D } from '../ui/Tilt25D';
 
 interface RsvpWishesSectionProps {
   locale: Locale;
@@ -73,163 +74,171 @@ export function RsvpWishesSection({ locale, guestName, onOpenGift }: RsvpWishesS
   };
 
   return (
-    <section id="rsvp" className="relative z-10 bg-black text-white py-20 sm:py-28 px-5 sm:px-10 border-t-4 border-[#ff211e]">
+    <section
+      id="rsvp"
+      className="relative z-10 bg-[#050507] text-[#f6f1e6] py-20 sm:py-28 px-5 sm:px-10 tbhx-obsidian-grid"
+    >
+      <div className="absolute inset-x-0 top-0 saber-beam" />
       <div className="max-w-6xl mx-auto">
         <SectionHeader
           title="RSVP & WISHES"
           subtitle={locale === 'id' ? 'KONFIRMASI KEHADIRAN & UCAPAN DOA' : 'CONFIRM ATTENDANCE & LEAVE YOUR BLESSINGS'}
-          color="white"
+          color="gold"
           actionLabel={locale === 'id' ? 'KIRIM TANDA KASIH' : 'WEDDING GIFT'}
           onAction={onOpenGift}
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
-          {/* LEFT 5 COLS: RSVP FORM */}
-          <div className="lg:col-span-5 bg-[#121215] border-2 border-white/15 p-6 sm:p-8">
-            <h3 className="u-font-oswald font-bold text-2xl tracking-[0.08em] text-[#ff4040] mb-5">
-              {locale === 'id' ? 'KONFIRMASI KEHADIRAN' : 'ATTENDANCE FORM'}
-            </h3>
+          {/* LEFT 5 COLS: 2.5D TILT RSVP FORM */}
+          <div className="lg:col-span-5">
+            <Tilt25D maxTilt={3.5}>
+              <div className="bg-[#0d0d13]/95 border border-[#d4af37]/35 p-6 sm:p-8 shadow-[0_24px_60px_rgba(0,0,0,0.7)]">
+                <h3 className="u-font-oswald font-bold text-2xl tracking-[0.08em] text-[#ff3340] mb-5">
+                  {locale === 'id' ? 'KONFIRMASI KEHADIRAN' : 'ATTENDANCE FORM'}
+                </h3>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <label
-                  htmlFor="rsvp-name"
-                  className="block u-font-oswald text-xs tracking-[0.22em] text-white/75 mb-1.5"
-                >
-                  {locale === 'id' ? 'NAMA LENGKAP' : 'YOUR FULL NAME'}
-                </label>
-                <input
-                  id="rsvp-name"
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder={locale === 'id' ? 'Contoh: Budi Santoso' : 'e.g. Alex Pratama'}
-                  className="w-full bg-black border border-white/25 focus:border-[#ff211e] px-4 py-3 text-sm text-white placeholder:text-white/35 focus:outline-none"
-                />
-              </div>
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div>
+                    <label
+                      htmlFor="rsvp-name"
+                      className="block u-font-oswald text-xs tracking-[0.22em] text-[#d4af37] mb-1.5"
+                    >
+                      {locale === 'id' ? 'NAMA LENGKAP' : 'YOUR FULL NAME'}
+                    </label>
+                    <input
+                      id="rsvp-name"
+                      type="text"
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder={locale === 'id' ? 'Contoh: Budi Santoso' : 'e.g. Alex Pratama'}
+                      className="w-full bg-[#060608] border border-[#d4af37]/35 focus:border-[#ff1a24] px-4 py-3 text-sm text-white placeholder:text-white/35 focus:outline-none transition-colors"
+                    />
+                  </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <button
-                  type="button"
-                  onClick={() => setAttendance('attending')}
-                  className={`py-3 u-font-oswald text-xs tracking-[0.2em] border-2 font-bold transition-colors cursor-pointer ${
-                    attendance === 'attending'
-                      ? 'bg-[#ff211e] border-[#ff211e] text-white'
-                      : 'bg-black border-white/25 text-white/70 hover:border-white'
-                  }`}
-                >
-                  {locale === 'id' ? '✓ AKAN HADIR' : '✓ JOYFULLY ACCEPT'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setAttendance('declined')}
-                  className={`py-3 u-font-oswald text-xs tracking-[0.2em] border-2 font-bold transition-colors cursor-pointer ${
-                    attendance === 'declined'
-                      ? 'bg-white border-white text-black'
-                      : 'bg-black border-white/25 text-white/70 hover:border-white'
-                  }`}
-                >
-                  {locale === 'id' ? '✕ BERHALANGAN' : '✕ REGRETFULLY DECLINE'}
-                </button>
-              </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setAttendance('attending')}
+                      className={`py-3 u-font-oswald text-xs tracking-[0.2em] border font-bold transition-all cursor-pointer ${
+                        attendance === 'attending'
+                          ? 'bg-[#ff1a24] border-[#ffe4e6]/40 text-white shadow-[0_0_16px_rgba(255,26,36,0.65)]'
+                          : 'bg-[#060608] border-[#d4af37]/35 text-[#faebb2]/70 hover:border-[#faebb2]'
+                      }`}
+                    >
+                      {locale === 'id' ? '✓ AKAN HADIR' : '✓ JOYFULLY ACCEPT'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setAttendance('declined')}
+                      className={`py-3 u-font-oswald text-xs tracking-[0.2em] border font-bold transition-all cursor-pointer ${
+                        attendance === 'declined'
+                          ? 'bg-[#d4af37] border-[#faebb2] text-black'
+                          : 'bg-[#060608] border-[#d4af37]/35 text-[#faebb2]/70 hover:border-[#faebb2]'
+                      }`}
+                    >
+                      {locale === 'id' ? '✕ BERHALANGAN' : '✕ REGRETFULLY DECLINE'}
+                    </button>
+                  </div>
 
-              {attendance === 'attending' && (
-                <div>
-                  <label
-                    htmlFor="rsvp-guests"
-                    className="block u-font-oswald text-xs tracking-[0.22em] text-white/75 mb-1.5"
+                  {attendance === 'attending' && (
+                    <div>
+                      <label
+                        htmlFor="rsvp-guests"
+                        className="block u-font-oswald text-xs tracking-[0.22em] text-[#d4af37] mb-1.5"
+                      >
+                        {locale === 'id' ? 'JUMLAH TAMU' : 'NUMBER OF GUESTS'}
+                      </label>
+                      <select
+                        id="rsvp-guests"
+                        value={guests}
+                        onChange={(e) => setGuests(Number(e.target.value))}
+                        className="w-full bg-[#060608] border border-[#d4af37]/35 focus:border-[#ff1a24] px-4 py-3 text-sm text-white focus:outline-none"
+                      >
+                        {[1, 2, 3, 4].map((num) => (
+                          <option key={num} value={num}>
+                            {num} {locale === 'id' ? 'Orang' : num === 1 ? 'Guest' : 'Guests'}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
+
+                  <div>
+                    <label
+                      htmlFor="rsvp-message"
+                      className="block u-font-oswald text-xs tracking-[0.22em] text-[#d4af37] mb-1.5"
+                    >
+                      {locale === 'id' ? 'UCAPAN & DOA UNTUK BARA & SETIANI' : 'WISHES FOR BARA & SETIANI'}
+                    </label>
+                    <textarea
+                      id="rsvp-message"
+                      rows={4}
+                      required
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      placeholder={
+                        locale === 'id'
+                          ? 'Tuliskan doa terbaik Anda untuk kedua mempelai...'
+                          : 'Write your warmest wishes for the couple...'
+                      }
+                      className="w-full bg-[#060608] border border-[#d4af37]/35 focus:border-[#ff1a24] px-4 py-3 text-sm text-white placeholder:text-white/35 focus:outline-none resize-none"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="saber-hover-btn w-full inline-flex items-center justify-center gap-2.5 bg-[#ff1a24] hover:bg-[#d4af37] hover:text-black text-white py-3.5 u-font-oswald text-sm tracking-[0.24em] font-bold shadow-[0_0_20px_rgba(255,26,36,0.5)] cursor-pointer"
                   >
-                    {locale === 'id' ? 'JUMLAH TAMU' : 'NUMBER OF GUESTS'}
-                  </label>
-                  <select
-                    id="rsvp-guests"
-                    value={guests}
-                    onChange={(e) => setGuests(Number(e.target.value))}
-                    className="w-full bg-black border border-white/25 focus:border-[#ff211e] px-4 py-3 text-sm text-white focus:outline-none"
+                    <Send className="w-4 h-4" />
+                    <span>{locale === 'id' ? 'KIRIM RSVP & UCAPAN' : 'SEND RSVP & WISH'}</span>
+                  </button>
+
+                  {submitted && (
+                    <div className="flex items-center gap-2 bg-[#d4af37]/15 border border-[#d4af37]/55 px-4 py-3 text-xs text-[#faebb2] font-semibold">
+                      <CheckCircle2 className="w-4 h-4 shrink-0 text-[#d4af37]" />
+                      <span>
+                        {locale === 'id'
+                          ? 'Terima kasih! Konfirmasi dan doa Anda sudah tersimpan.'
+                          : 'Thank you! Your RSVP and blessing have been recorded.'}
+                      </span>
+                    </div>
+                  )}
+                </form>
+
+                {/* Wedding Gift Shortcut Card */}
+                <div className="mt-6 pt-6 border-t border-[#d4af37]/20 flex items-center justify-between gap-4">
+                  <div>
+                    <p className="u-font-oswald text-xs tracking-[0.22em] text-[#d4af37]">
+                      DIGITAL ENVELOPE
+                    </p>
+                    <p className="text-xs text-[#f6f1e6]/70 mt-0.5">
+                      {locale === 'id' ? 'Ingin mengirim tanda kasih?' : 'Wish to send a wedding gift?'}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={onOpenGift}
+                    className="saber-hover-btn inline-flex items-center gap-2 border border-[#d4af37] text-[#faebb2] hover:bg-[#d4af37] hover:text-black px-4 py-2 u-font-oswald text-xs tracking-[0.2em] font-bold cursor-pointer shrink-0"
                   >
-                    {[1, 2, 3, 4].map((num) => (
-                      <option key={num} value={num}>
-                        {num} {locale === 'id' ? 'Orang' : num === 1 ? 'Guest' : 'Guests'}
-                      </option>
-                    ))}
-                  </select>
+                    <Gift className="w-3.5 h-3.5" />
+                    <span>{locale === 'id' ? 'BUKA GIFT' : 'OPEN GIFT'}</span>
+                  </button>
                 </div>
-              )}
-
-              <div>
-                <label
-                  htmlFor="rsvp-message"
-                  className="block u-font-oswald text-xs tracking-[0.22em] text-white/75 mb-1.5"
-                >
-                  {locale === 'id' ? 'UCAPAN & DOA UNTUK BARA & SETIANI' : 'WISHES FOR BARA & SETIANI'}
-                </label>
-                <textarea
-                  id="rsvp-message"
-                  rows={4}
-                  required
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder={
-                    locale === 'id'
-                      ? 'Tuliskan doa terbaik Anda untuk kedua mempelai...'
-                      : 'Write your warmest wishes for the couple...'
-                  }
-                  className="w-full bg-black border border-white/25 focus:border-[#ff211e] px-4 py-3 text-sm text-white placeholder:text-white/35 focus:outline-none resize-none"
-                />
               </div>
-
-              <button
-                type="submit"
-                className="w-full inline-flex items-center justify-center gap-2.5 bg-[#ff211e] hover:bg-white hover:text-black text-white py-3.5 u-font-oswald text-sm tracking-[0.24em] font-bold transition-colors cursor-pointer"
-              >
-                <Send className="w-4 h-4" />
-                <span>{locale === 'id' ? 'KIRIM RSVP & UCAPAN' : 'SEND RSVP & WISH'}</span>
-              </button>
-
-              {submitted && (
-                <div className="flex items-center gap-2 bg-[#00fa9a]/15 border border-[#00fa9a]/50 px-4 py-3 text-xs text-[#00fa9a] font-semibold">
-                  <CheckCircle2 className="w-4 h-4 shrink-0" />
-                  <span>
-                    {locale === 'id'
-                      ? 'Terima kasih! Konfirmasi dan doa Anda sudah tersimpan.'
-                      : 'Thank you! Your RSVP and blessing have been recorded.'}
-                  </span>
-                </div>
-              )}
-            </form>
-
-            {/* Wedding Gift Shortcut Card */}
-            <div className="mt-6 pt-6 border-t border-white/15 flex items-center justify-between gap-4">
-              <div>
-                <p className="u-font-oswald text-xs tracking-[0.22em] text-[#fdd35c]">
-                  DIGITAL ENVELOPE
-                </p>
-                <p className="text-xs text-white/70 mt-0.5">
-                  {locale === 'id' ? 'Ingin mengirim tanda kasih?' : 'Wish to send a wedding gift?'}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={onOpenGift}
-                className="inline-flex items-center gap-2 border border-[#fdd35c] text-[#fdd35c] hover:bg-[#fdd35c] hover:text-black px-4 py-2 u-font-oswald text-xs tracking-[0.2em] font-bold transition-colors cursor-pointer shrink-0"
-              >
-                <Gift className="w-3.5 h-3.5" />
-                <span>{locale === 'id' ? 'BUKA GIFT' : 'OPEN GIFT'}</span>
-              </button>
-            </div>
+            </Tilt25D>
           </div>
 
           {/* RIGHT 7 COLS: LIVE GUESTBOOK WALL */}
           <div className="lg:col-span-7 flex flex-col">
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-5 bg-[#121215] border border-white/15 px-5 py-3.5">
-              <div className="flex items-center gap-2.5 u-font-oswald text-sm tracking-[0.18em]">
-                <Heart className="w-4 h-4 text-[#ff211e] fill-[#ff211e]" />
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-5 bg-[#0d0d13] border border-[#d4af37]/30 px-5 py-3.5">
+              <div className="flex items-center gap-2.5 u-font-oswald text-sm tracking-[0.18em] text-[#faebb2]">
+                <Heart className="w-4 h-4 text-[#ff1a24] fill-[#ff1a24] drop-shadow-[0_0_8px_#ff1a24]" />
                 <span>
                   {wishes.length} {locale === 'id' ? 'UCAPAN TERKIRIM' : 'WISHES RECEIVED'}
                 </span>
               </div>
-              <div className="flex items-center gap-2 u-font-oswald text-xs tracking-[0.2em] text-[#00fa9a]">
+              <div className="flex items-center gap-2 u-font-oswald text-xs tracking-[0.2em] text-[#d4af37] font-bold">
                 <Users className="w-4 h-4" />
                 <span>
                   {totalAttendingGuests} {locale === 'id' ? 'TAMU TERKONFIRMASI' : 'CONFIRMED GUESTS'}
@@ -241,18 +250,18 @@ export function RsvpWishesSection({ locale, guestName, onOpenGift }: RsvpWishesS
               {wishes.map((w) => (
                 <article
                   key={w.id}
-                  className="bg-[#121215] border-l-4 border-[#ff211e] p-5 transition-colors hover:bg-[#19191d]"
+                  className="bg-[#0d0d13] border border-[#d4af37]/20 border-l-4 border-l-[#ff1a24] p-5 transition-all hover:border-[#d4af37]/50 hover:bg-[#13131b]"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <div className="flex items-center gap-2.5">
-                      <h4 className="u-font-oswald font-bold text-lg tracking-[0.08em] text-white">
+                      <h4 className="u-font-oswald font-bold text-lg tracking-[0.08em] text-[#faebb2]">
                         {w.name}
                       </h4>
                       <span
                         className={`px-2 py-0.5 u-font-oswald text-[10px] tracking-[0.18em] font-bold ${
                           w.attendance === 'attending'
-                            ? 'bg-[#00fa9a]/20 text-[#00fa9a]'
-                            : 'bg-white/15 text-white/75'
+                            ? 'bg-[#ff1a24]/20 text-[#ff6670] border border-[#ff1a24]/40'
+                            : 'bg-[#d4af37]/15 text-[#faebb2] border border-[#d4af37]/35'
                         }`}
                       >
                         {w.attendance === 'attending'
@@ -262,11 +271,11 @@ export function RsvpWishesSection({ locale, guestName, onOpenGift }: RsvpWishesS
                             : 'SENDING WISHES'}
                       </span>
                     </div>
-                    <span className="u-font-oswald text-xs tracking-[0.2em] text-white/45">
+                    <span className="u-font-oswald text-xs tracking-[0.2em] text-[#d4af37]/60">
                       {w.createdAt}
                     </span>
                   </div>
-                  <p className="text-sm text-white/80 leading-relaxed">{w.message}</p>
+                  <p className="text-sm text-[#f6f1e6]/80 leading-relaxed">{w.message}</p>
                 </article>
               ))}
             </div>

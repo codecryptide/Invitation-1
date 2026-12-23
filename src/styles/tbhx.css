@@ -2,18 +2,19 @@
 @import "./tokens.css";
 
 /* ==========================================================================
-   BASE & RESET
+   BASE & OBSIDIAN LUXURY CANVAS
    ========================================================================== */
 html {
   scroll-behavior: smooth;
-  background-color: var(--color-black);
+  background-color: var(--color-obsidian);
+  color: var(--color-ivory);
 }
 
 body {
   margin: 0;
   font-family: var(--font-body);
-  background-color: var(--color-bg-light);
-  color: var(--color-black);
+  background-color: var(--color-obsidian);
+  color: var(--color-ivory);
   letter-spacing: 0.03em;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -33,7 +34,124 @@ body.scroll-locked {
 }
 
 /* ==========================================================================
-   SKEW UTILITIES (TBHX SIGNATURE GEOMETRY)
+   METALLIC GOLD & RED SABER MATERIALS
+   ========================================================================== */
+.text-gold-metallic {
+  background: linear-gradient(
+    135deg,
+    #fff3c4 0%,
+    #f0ce6c 26%,
+    #d4af37 52%,
+    #9f781d 76%,
+    #f7e29a 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-gold-metallic {
+  background: linear-gradient(135deg, #f8e4a0 0%, #d4af37 48%, #a67c1e 100%);
+}
+
+/* Glowing Red Saber Plasma Beam (Horizontal) */
+.saber-beam {
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-saber) 14%,
+    var(--color-saber-core) 50%,
+    var(--color-saber) 86%,
+    transparent 100%
+  );
+  box-shadow: var(--shadow-saber-lg);
+}
+
+.saber-beam-solid {
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--color-saber-deep) 0%,
+    var(--color-saber) 20%,
+    var(--color-saber-core) 50%,
+    var(--color-saber) 80%,
+    var(--color-saber-deep) 100%
+  );
+  box-shadow: var(--shadow-saber-sm);
+}
+
+/* Architectural TBHX Obsidian + Gold Micro-Grid Background */
+.tbhx-obsidian-grid {
+  background-color: var(--color-obsidian);
+  background-image:
+    linear-gradient(rgba(212, 175, 55, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212, 175, 55, 0.055) 1px, transparent 1px),
+    radial-gradient(circle at 50% 0%, rgba(255, 26, 36, 0.1) 0%, transparent 56%);
+  background-size: 64px 64px, 64px 64px, 100% 100%;
+}
+
+/* Precision Hover Saber Slash Sweep on Buttons & Cards */
+.saber-hover-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.26s ease,
+    border-color 0.24s ease,
+    background-color 0.24s ease,
+    color 0.24s ease;
+}
+
+.saber-hover-btn::before {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: -130%;
+  width: 65%;
+  height: 180%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 228, 230, 0.14) 36%,
+    rgba(250, 235, 178, 0.55) 50%,
+    rgba(255, 26, 36, 0.4) 62%,
+    transparent 100%
+  );
+  transform: skewX(-25deg);
+  transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.saber-hover-btn:hover::before {
+  left: 155%;
+}
+
+.saber-hover-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-saber-sm);
+}
+
+.saber-hover-btn:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* ==========================================================================
+   2.5D SPATIAL PERSPECTIVE ENGINE
+   ========================================================================== */
+.stage-25d {
+  perspective: 1400px;
+  perspective-origin: 50% 45%;
+}
+
+.plane-25d {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   SKEW UTILITIES (TBHX SIGNATURE GEOMETRY + 2.5D LIFT)
    ========================================================================== */
 .u-bg-skew {
   transform: skewX(var(--skew-pill));
@@ -47,22 +165,49 @@ body.scroll-locked {
   transform: skewX(var(--skew-list));
 }
 
-/* Skewed Parallelogram Prewedding Cards (exact -36.4deg angle on desktop) */
+/* Skewed Parallelogram Prewedding Cards (-36.4deg desktop + 2.5D hover ignition) */
 .tbhx-roster-card {
   position: relative;
-  transform: skewX(-24deg);
+  transform: skewX(-24deg) translateZ(0);
   overflow: hidden;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.25s ease;
+  will-change: transform;
+}
+
+.tbhx-roster-card::after {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -140%;
+  width: 70%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(250, 235, 178, 0.42) 48%,
+    rgba(255, 26, 36, 0.45) 56%,
+    transparent 100%
+  );
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 25;
+}
+
+.tbhx-roster-card:hover::after {
+  left: 165%;
 }
 
 @media (min-width: 1024px) {
   .tbhx-roster-card {
-    transform: skewX(var(--skew-roster));
+    transform: skewX(var(--skew-roster)) translateZ(0);
   }
   .tbhx-roster-card-inner {
     transform: skewX(var(--skew-roster-counter)) scale(1.28);
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+  }
+  .tbhx-roster-card:hover .tbhx-roster-card-inner {
+    transform: skewX(var(--skew-roster-counter)) scale(1.37) translateY(-6px);
+    filter: drop-shadow(0 0 18px rgba(255, 26, 36, 0.55));
   }
   .tbhx-roster-label {
     transform: skewX(var(--skew-roster-counter));
@@ -75,6 +220,10 @@ body.scroll-locked {
   }
   .tbhx-roster-card-inner {
     transform: skewX(14deg) scale(1.16);
+    transition: transform 0.35s ease;
+  }
+  .tbhx-roster-card:hover .tbhx-roster-card-inner {
+    transform: skewX(14deg) scale(1.23) translateY(-4px);
   }
   .tbhx-roster-label {
     transform: skewX(14deg);
@@ -88,25 +237,29 @@ body.scroll-locked {
   .tbhx-roster-card-inner {
     transform: skewX(8deg) scale(1.1);
   }
+  .tbhx-roster-card:hover .tbhx-roster-card-inner {
+    transform: skewX(8deg) scale(1.15);
+  }
   .tbhx-roster-label {
     transform: skewX(8deg);
   }
 }
 
 .tbhx-roster-card:hover {
-  transform: skewX(-24deg) translateY(-8px) scale(1.03);
-  z-index: 15;
-  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.38);
+  transform: skewX(-24deg) translateY(-10px) scale(1.04);
+  z-index: 20;
+  border-color: var(--color-saber) !important;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.72), var(--shadow-saber-sm);
 }
 
 @media (min-width: 1024px) {
   .tbhx-roster-card:hover {
-    transform: skewX(var(--skew-roster)) translateY(-8px) scale(1.04);
+    transform: skewX(var(--skew-roster)) translateY(-12px) scale(1.05);
   }
 }
 
 /* ==========================================================================
-   GLITCH MONOGRAM ANIMATION (inspired by top.js glitch())
+   GLITCH MONOGRAM (RED SABER + METALLIC GOLD CHROMATIC SLICE)
    ========================================================================== */
 .tbhx-glitch {
   position: relative;
@@ -122,19 +275,20 @@ body.scroll-locked {
 }
 
 .tbhx-glitch.is-glitching::before {
-  color: #00f0ff;
+  color: var(--color-gold-bright);
   transform: translate(-3px, -1px);
-  clip-path: inset(12% 0 58% 0);
-  opacity: 0.85;
-  animation: glitchSliceA 0.34s steps(2, end);
+  clip-path: inset(10% 0 58% 0);
+  opacity: 0.92;
+  animation: glitchSliceA 0.36s steps(2, end);
 }
 
 .tbhx-glitch.is-glitching::after {
-  color: var(--color-red03);
-  transform: translate(3px, 1px);
-  clip-path: inset(56% 0 14% 0);
-  opacity: 0.85;
-  animation: glitchSliceB 0.34s steps(2, end);
+  color: var(--color-saber);
+  text-shadow: 0 0 12px var(--color-saber);
+  transform: translate(4px, 1px);
+  clip-path: inset(54% 0 12% 0);
+  opacity: 0.95;
+  animation: glitchSliceB 0.36s steps(2, end);
 }
 
 @keyframes glitchSliceA {
@@ -152,44 +306,75 @@ body.scroll-locked {
 }
 
 /* ==========================================================================
-   ANIMATED SVG X-STROKE BACKDROP (.p-stc strokeAnim)
+   KINETIC TBHX RIBBON MARQUEE & PULSE EFFECTS
    ========================================================================== */
-.tbhx-stroke-path {
-  stroke-dasharray: 2200;
-  stroke-dashoffset: 2200;
-  animation: strokeAnim 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+@keyframes ribbonScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
-.tbhx-stroke-path-delay {
-  stroke-dasharray: 2200;
-  stroke-dashoffset: 2200;
-  animation: strokeAnim 3.6s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+.tbhx-ribbon-track {
+  display: flex;
+  width: max-content;
+  animation: ribbonScroll 26s linear infinite;
 }
 
-@keyframes strokeAnim {
-  0% {
-    stroke-dashoffset: 2200;
+.tbhx-ribbon-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes saberPulse {
+  0%, 100% {
+    opacity: 0.85;
+    filter: drop-shadow(0 0 8px rgba(255, 26, 36, 0.85));
   }
-  100% {
-    stroke-dashoffset: 0;
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 18px rgba(255, 26, 36, 1));
   }
+}
+
+.tbhx-saber-pulse {
+  animation: saberPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes float25dSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.tbhx-float-25d {
+  animation: float25dSlow 5.5s ease-in-out infinite;
 }
 
 /* ==========================================================================
-   HALFTONE DOT PATTERN (Character Detail & Video Backdrop)
+   HALFTONE DOT & SCANLINE OVERLAYS
    ========================================================================== */
 .tbhx-halftone {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.25px, transparent 1.25px);
-  background-size: 9px 9px;
-}
-
-.tbhx-halftone-dark {
-  background-image: radial-gradient(rgba(0, 0, 0, 0.1) 1.1px, transparent 1.1px);
+  background-image: radial-gradient(rgba(212, 175, 55, 0.16) 1.15px, transparent 1.15px);
   background-size: 10px 10px;
 }
 
+.tbhx-scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.028) 0px,
+    rgba(255, 255, 255, 0.028) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
 /* ==========================================================================
-   CUSTOM CURSOR (Desktop Fine Pointer Only)
+   CUSTOM CURSOR & KEN BURNS
    ========================================================================== */
 @media (hover: hover) and (pointer: fine) {
   .tbhx-cursor-ring-spin {
@@ -198,55 +383,39 @@ body.scroll-locked {
 }
 
 @keyframes cursorSpin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
-/* ==========================================================================
-   KEN BURNS & FILM REEL MOTION FOR PREWEDDING VIDEO PLACEHOLDER
-   ========================================================================== */
 @keyframes kenBurnsSlow {
-  0% {
-    transform: scale(1) translate3d(0, 0, 0);
-  }
-  50% {
-    transform: scale(1.07) translate3d(-1.5%, -1%, 0);
-  }
-  100% {
-    transform: scale(1) translate3d(0, 0, 0);
-  }
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  50% { transform: scale(1.07) translate3d(-1.5%, -1%, 0); }
+  100% { transform: scale(1) translate3d(0, 0, 0); }
 }
 
 .tbhx-ken-burns {
   animation: kenBurnsSlow 18s ease-in-out infinite;
 }
 
-/* ==========================================================================
-   VERTICAL HUD TEXT
-   ========================================================================== */
 .tbhx-vertical-rl {
   writing-mode: vertical-rl;
   text-orientation: mixed;
 }
 
 /* ==========================================================================
-   CUSTOM SCROLLBAR
+   CUSTOM SCROLLBAR (OBSIDIAN × GOLD × RED SABER)
    ========================================================================== */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0d0d0d;
+  background: #060608;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-red03);
+  background: linear-gradient(180deg, var(--color-gold) 0%, var(--color-saber) 100%);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-red01);
+  background: var(--color-saber);
 }
 
 /* ==========================================================================

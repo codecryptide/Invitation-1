@@ -1,6 +1,6 @@
-# BARA × SETIANI — Editorial Wedding Invitation
+# BARA × SETIANI — Black × Gold × Red Saber 2.5D Wedding Invitation
 
-Undangan pernikahan digital bergaya **High-Fashion Editorial / Neo-Brutalist** yang terinspirasi dari visual, struktur, dan koreografi interaksi `https://tbhx.net/en/` — dibangun ulang dengan stack modern (**Vite + React + TypeScript + Tailwind CSS + GSAP + Framer Motion + Swiper**) agar ringan, bebas bug z-index/reload, dan mudah dikustomisasi.
+Undangan pernikahan digital **2.5D** bertema **Obsidian Black × Metallic Gold × Red Saber** yang menggabungkan kemewahan editorial pernikahan dengan elemen visualisasi khas `https://tbhx.net/en/` (*TO BE HERO X*): 5-plane 2.5D mouse/scroll parallax, Red Saber glowing X-blades, `TRUST VALUE ∞` telemetry HUD, interactive 2.5D tilt cards, dan 10 kartu jajaran genjang miring (`skewX(-36.4deg)`).
 
 ---
 
