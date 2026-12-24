@@ -5,10 +5,10 @@ interface SaberTickerRibbonProps {
 
 const DEFAULT_ITEMS = [
   'BARA × SETIANI',
-  'THE WEDDING EDITION',
+  'KABAR DARI LAUT • 2.5D MORPH',
   'TRUST VALUE ∞',
+  'SABTU 17 JULI 2027 • PANTAI TARAKAN',
   'RANKING No. 01 FOREVER',
-  '2027.10.18 • JAKARTA',
   'BLACK × GOLD × RED SABER',
 ];
 

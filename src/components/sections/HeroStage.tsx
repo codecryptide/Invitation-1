@@ -142,8 +142,8 @@ export function HeroStage({
 
   const calendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
     'The Wedding of Bara & Setiani'
-  )}&dates=20271018T010000Z/20271018T080000Z&location=${encodeURIComponent(
-    'The Glass Pavilion, Senopati, Jakarta Selatan'
+  )}&dates=20270717T000000Z/20270717T070000Z&location=${encodeURIComponent(
+    'Pantai Tarakan, Kalimantan Utara'
   )}&details=${encodeURIComponent('Wedding Celebration of Bara Pratama & Setiani Kusuma')}`;
 
   return (

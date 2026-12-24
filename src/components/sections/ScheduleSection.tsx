@@ -53,7 +53,9 @@ export function ScheduleSection({ locale }: ScheduleSectionProps) {
         actionLabel={locale === 'id' ? 'SIMPAN TANGGAL' : 'SAVE THE DATE'}
         actionHref={`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
           'The Wedding of Bara & Setiani'
-        )}&dates=20271018T010000Z/20271018T080000Z`}
+        )}&dates=20270717T000000Z/20270717T070000Z&location=${encodeURIComponent(
+          'Pantai Tarakan, Kalimantan Utara'
+        )}`}
       />
 
       {/* 2.5D Tilt Countdown Blocks */}

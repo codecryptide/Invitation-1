@@ -101,10 +101,10 @@ export function Footer({ locale, onShare }: FooterProps) {
         <div className="mt-10 pt-6 border-t border-[#d4af37]/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#f6f1e6]/55 u-font-roboto">
           <span>© 2027 BARA × SETIANI WEDDING INVITATION • BLACK × GOLD × RED SABER 2.5D</span>
           <a
-            href="#fv"
+            href="#morph"
             className="inline-flex items-center gap-2 u-font-oswald tracking-[0.22em] text-[#d4af37] hover:text-[#ff3340] transition-colors"
           >
-            <span>BACK TO TOP</span>
+            <span>REPLAY MORPH JOURNEY</span>
             <ArrowUp className="w-4 h-4" />
           </a>
         </div>

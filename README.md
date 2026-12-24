@@ -6,6 +6,13 @@ Undangan pernikahan digital **2.5D** bertema **Obsidian Black × Metallic Gold �
 
 ## Fitur Utama
 
+- **5-Act Scroll-Scrubbed 2.5D Morph Journey ("Kabar dari laut" → Pantai Tarakan)** (`src/components/sections/MorphScrollExperience.tsx` & `src/data/morphScenes.ts`):
+  - **Act 1**: Macro woven Gold × Obsidian × Red Saber sail zoom-out → kapal Pinisi 2.5D + ombak parallax + burung emas + `"kami akan Menikah"`.
+  - **Wipe 1**: Sapuan ombak 4 lapis menutup penuh layar (`100%`).
+  - **Act 2**: Close-up layar berkibar + tali temali + 2 burung melintas + `"Bara & Setiani"` tergambar halus.
+  - **Act 3**: Peta bahari 2.5D berputar & membesar (`"Save the Date"`), **Compass Rose emas berputar**, kapal mini berlayar persis di atas garis putus-putus **Red Saber** menuju **Tarakan**, dan hati Red Saber menyala.
+  - **Wipe 2**: Tebasan **Red Saber Laser Diagonal** mengupas peta menjadi dermaga malam berbintang.
+  - **Act 4**: Dermaga malam **Sabtu, 17 Juli 2027 — Pantai TARAKAN** dengan sorot mercusuar volumetrik, lentera emas, dan **PNG transparan Bara & Setiani** berdiri di atas dermaga, dilengkapi **Scrubber 4 Babak**, **`AUTO-PLAY MORPH`**, dan **`SKIP ↓`**.
 - **Opening Curtain Preloader (`0%`–`100%`)**: Sapaan personal nama tamu lewat parameter URL (`?to=Nama+Tamu`), shortcut `#skip`, serta opsi masuk dengan/tanpa musik latar.
 - **Hero Stage + 4-Theme `VISUAL SELECTER`**: 4 tema visual bold ala *TO BE HERO X* (`VIVID RED`, `MONO WHITE`, `CRIMSON NOIR`, `POP COLLAGE`) dengan **layering foto prewedding PNG transparan** + multi-speed **GSAP Parallax** + efek glitch pada monogram `BARA × SETIANI`.
 - **Prewedding Video Band & Fullscreen Modal**: Bingkai X-shard kiri-kanan + kursor kustom `mix-blend-mode: difference` berputar (`PLAY FILM`). Mendukung **MP4 lokal**, **YouTube embed**, maupun **Editorial Motion Reel** bawaan.

@@ -5,6 +5,7 @@ import { Preloader } from './components/chrome/Preloader';
 import { CustomCursor } from './components/chrome/CustomCursor';
 import { HudHeaderDrawer } from './components/chrome/HudHeaderDrawer';
 import { Footer } from './components/chrome/Footer';
+import { MorphScrollExperience } from './components/sections/MorphScrollExperience';
 import { HeroStage } from './components/sections/HeroStage';
 import { PreweddingVideoBand } from './components/sections/PreweddingVideoBand';
 import { ScheduleSection } from './components/sections/ScheduleSection';
@@ -38,7 +39,7 @@ export default function App() {
 
   const [guestName, setGuestName] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('fv');
+  const [activeSection, setActiveSection] = useState('morph');
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [storyModalOpen, setStoryModalOpen] = useState(false);
   const [giftModalOpen, setGiftModalOpen] = useState(false);
@@ -74,7 +75,7 @@ export default function App() {
   }, [activeThemeId]);
 
   useEffect(() => {
-    const ids = ['fv', 'prewedding', 'schedule', 'story', 'couple', 'moments', 'rsvp'];
+    const ids = ['morph', 'fv', 'prewedding', 'schedule', 'story', 'couple', 'moments', 'rsvp'];
     const elements = ids
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
@@ -157,7 +158,17 @@ export default function App() {
       />
 
       <main className="relative z-10">
-        {/* 1. 5-PLANE 2.5D HERO STAGE + 4-THEME VISUAL SELECTOR */}
+        {/* 0. 5-ACT SCROLL-SCRUBBED 2.5D MORPH JOURNEY (KABAR DARI LAUT -> TARAKAN PIER) */}
+        <MorphScrollExperience
+          locale={locale}
+          activeThemeId={activeThemeId}
+          guestName={guestName}
+        />
+
+        {/* TBHX Kinetic Ticker Ribbon */}
+        <SaberTickerRibbon variant="gold" />
+
+        {/* 1. 5-PLANE 2.5D HERO STUDIO + 4-THEME PNG VISUAL SELECTOR */}
         <HeroStage
           locale={locale}
           activeThemeId={activeThemeId}
@@ -165,9 +176,6 @@ export default function App() {
           guestName={guestName}
           onShare={handleShare}
         />
-
-        {/* TBHX Kinetic Ticker Ribbon */}
-        <SaberTickerRibbon variant="gold" />
 
         {/* 2. PREWEDDING VIDEO BAND + FULLSCREEN FILM MODAL */}
         <PreweddingVideoBand locale={locale} onShare={handleShare} />

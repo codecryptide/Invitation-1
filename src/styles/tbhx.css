@@ -16,7 +16,7 @@ body {
   background-color: var(--color-obsidian);
   color: var(--color-ivory);
   letter-spacing: 0.03em;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -31,6 +31,14 @@ body.scroll-locked {
 
 .u-font-roboto {
   font-family: var(--font-mono-ui);
+}
+
+.u-font-script {
+  font-family: "Great Vibes", "Cormorant Garamond", cursive;
+}
+
+.u-font-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
 }
 
 /* ==========================================================================

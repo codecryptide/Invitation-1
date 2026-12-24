@@ -19,14 +19,14 @@ interface HudHeaderDrawerProps {
 }
 
 const NAV_ITEMS = [
-  { id: 'fv', code: '01', label: { id: 'BERANDA 2.5D', en: 'TOP / 2.5D HERO' } },
-  { id: 'prewedding', code: '02', label: { id: 'FILM PREWED', en: 'PREWEDDING FILM' } },
-  { id: 'schedule', code: '03', label: { id: 'JADWAL ACARA', en: 'SCHEDULE' } },
-  { id: 'story', code: '04', label: { id: 'KISAH KAMI', en: 'LOVE STORY' } },
-  { id: 'couple', code: '05', label: { id: 'MEMPELAI', en: 'COUPLE & FAMILY' } },
-  { id: 'moments', code: '06', label: { id: 'GALERI MOMEN', en: 'MOMENTS' } },
-  { id: 'rsvp', code: '07', label: { id: 'RSVP & DOA', en: 'RSVP & WISHES' } },
-  { id: 'gift', code: '08', label: { id: 'TANDA KASIH', en: 'WEDDING GIFT' } },
+  { id: 'morph', code: '01', label: { id: 'MORPH JOURNEY', en: 'MORPH JOURNEY' } },
+  { id: 'fv', code: '02', label: { id: 'STUDIO 2.5D', en: '2.5D STUDIO' } },
+  { id: 'prewedding', code: '03', label: { id: 'FILM PREWED', en: 'PREWEDDING FILM' } },
+  { id: 'schedule', code: '04', label: { id: 'JADWAL ACARA', en: 'SCHEDULE' } },
+  { id: 'story', code: '05', label: { id: 'KISAH KAMI', en: 'LOVE STORY' } },
+  { id: 'couple', code: '06', label: { id: 'MEMPELAI', en: 'COUPLE & FAMILY' } },
+  { id: 'moments', code: '07', label: { id: 'GALERI MOMEN', en: 'MOMENTS' } },
+  { id: 'rsvp', code: '08', label: { id: 'RSVP & GIFT', en: 'RSVP & GIFT' } },
 ];
 
 export function HudHeaderDrawer({
@@ -196,10 +196,10 @@ export function HudHeaderDrawer({
                   THE WEDDING OF
                 </p>
                 <a
-                  href="#fv"
+                  href="#morph"
                   onClick={(e) => {
                     e.preventDefault();
-                    handleNavClick('fv');
+                    handleNavClick('morph');
                   }}
                   className="u-font-oswald text-4xl sm:text-5xl font-bold tracking-[0.16em]"
                 >
