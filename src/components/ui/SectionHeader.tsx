@@ -2,8 +2,9 @@ import { ArrowUpRight } from 'lucide-react';
 
 interface SectionHeaderProps {
   title: string;
+  scriptEyebrow?: string;
   subtitle?: string;
-  color?: 'gold' | 'saber' | 'ivory';
+  theme?: 'light' | 'night';
   actionLabel?: string;
   onAction?: () => void;
   actionHref?: string;
@@ -11,51 +12,63 @@ interface SectionHeaderProps {
 
 export function SectionHeader({
   title,
+  scriptEyebrow,
   subtitle,
-  color = 'gold',
+  theme = 'light',
   actionLabel,
   onAction,
   actionHref,
 }: SectionHeaderProps) {
-  const titleClass =
-    color === 'saber'
-      ? 'text-[#ff1a24] drop-shadow-[0_0_24px_rgba(255,26,36,0.55)]'
-      : color === 'ivory'
-        ? 'text-[#f6f1e6]'
-        : 'text-gold-metallic drop-shadow-[0_6px_22px_rgba(0,0,0,0.65)]';
+  const isNight = theme === 'night';
 
-  const btnClass =
-    'saber-hover-btn group inline-flex items-center gap-2 border border-[#d4af37]/60 bg-[#0b0b0f]/90 hover:border-[#ff1a24] hover:bg-[#ff1a24] text-[#faebb2] hover:text-white px-5 py-2.5 u-font-oswald text-xs sm:text-sm tracking-[0.22em] font-semibold cursor-pointer';
+  const btnClass = isNight
+    ? 'maritime-btn inline-flex items-center gap-2 rounded-full border border-[#f2d48f]/70 bg-[#faf5eb]/12 hover:bg-[#faf5eb] text-[#faf5eb] hover:text-[#231c47] px-5 py-2.5 u-font-body text-xs tracking-[0.14em] uppercase font-bold cursor-pointer'
+    : 'maritime-btn inline-flex items-center gap-2 rounded-full border border-[#7b1831]/40 bg-[#faf5eb] hover:bg-[#7b1831] text-[#7b1831] hover:text-[#faf5eb] px-5 py-2.5 u-font-body text-xs tracking-[0.14em] uppercase font-bold cursor-pointer shadow-sm';
 
   return (
     <div className="flex flex-wrap items-end justify-between gap-4 mb-10 sm:mb-14">
       <div>
-        {subtitle && (
-          <div className="flex items-center gap-2.5 mb-2">
-            <span className="inline-block w-6 h-[2px] bg-[#ff1a24] shadow-[0_0_10px_#ff1a24]" />
-            <p className="u-font-oswald text-xs tracking-[0.3em] text-[#d4af37] font-semibold">
-              {subtitle}
-            </p>
-          </div>
+        {scriptEyebrow && (
+          <p
+            className={`u-font-script text-3xl sm:text-4xl leading-none mb-1 ${
+              isNight ? 'text-[#f2d48f]' : 'text-[#42b9b2]'
+            }`}
+          >
+            {scriptEyebrow}
+          </p>
         )}
         <h2
-          className={`u-font-oswald font-bold uppercase tracking-[0.05em] leading-[0.88] text-5xl sm:text-7xl md:text-[82px] ${titleClass}`}
+          className={`u-font-serif font-bold tracking-[0.04em] leading-[1.05] text-4xl sm:text-6xl ${
+            isNight ? 'text-[#faf5eb]' : 'text-[#7b1831]'
+          }`}
         >
           {title}
         </h2>
-        <div className="mt-3 w-28 sm:w-40 saber-beam-solid" />
+        {subtitle && (
+          <p className={`mt-2 text-sm max-w-xl ${isNight ? 'text-[#faf5eb]/75' : 'text-[#5c4e52]'}`}>
+            {subtitle}
+          </p>
+        )}
+        <div
+          className="mt-3 w-24 h-[2px]"
+          style={{
+            background: isNight
+              ? 'linear-gradient(90deg, #f2d48f, transparent)'
+              : 'linear-gradient(90deg, #7b1831, #42b9b2, transparent)',
+          }}
+        />
       </div>
 
       {actionLabel &&
         (actionHref ? (
           <a href={actionHref} target="_blank" rel="noreferrer" className={btnClass}>
             <span>{actionLabel}</span>
-            <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRight className="w-4 h-4" />
           </a>
         ) : (
           <button type="button" onClick={onAction} className={btnClass}>
             <span>{actionLabel}</span>
-            <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRight className="w-4 h-4" />
           </button>
         ))}
     </div>

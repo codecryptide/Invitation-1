@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from 'react';
 import { HeroThemeId, Locale, SpecialNoteItem, WEDDING_DATA } from './data/wedding';
 import { weddingAudio } from './utils/ambientAudio';
 import { Preloader } from './components/chrome/Preloader';
-import { CustomCursor } from './components/chrome/CustomCursor';
 import { HudHeaderDrawer } from './components/chrome/HudHeaderDrawer';
 import { Footer } from './components/chrome/Footer';
 import { MorphScrollExperience } from './components/sections/MorphScrollExperience';
@@ -13,15 +12,12 @@ import { StorySection } from './components/sections/StorySection';
 import { CoupleFamilySection } from './components/sections/CoupleFamilySection';
 import { MomentsRosterSection } from './components/sections/MomentsRosterSection';
 import { RsvpWishesSection } from './components/sections/RsvpWishesSection';
-import { AnimatedStrokeBg } from './components/ui/AnimatedStrokeBg';
 import { AmbientParticles25D } from './components/ui/AmbientParticles25D';
-import { SaberTickerRibbon } from './components/ui/SaberTickerRibbon';
-import { TrustValueHud } from './components/ui/TrustValueHud';
 import { StoryTimelineModal } from './components/modals/StoryTimelineModal';
 import { CommentModal } from './components/modals/CommentModal';
 import { GiftModal } from './components/modals/GiftModal';
 
-const THEME_STORAGE_KEY = 'bara-setiani-hero-theme';
+const THEME_STORAGE_KEY = 'bara-setiani-maritime-theme';
 
 export default function App() {
   const [locale, setLocale] = useState<Locale>('id');
@@ -61,8 +57,6 @@ export default function App() {
   useEffect(() => {
     const theme = WEDDING_DATA.heroThemes.find((t) => t.id === activeThemeId);
     if (!theme) return;
-
-    document.body.className = `theme-${activeThemeId} bg-[#060608] text-[#f6f1e6]`;
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
       metaTheme.setAttribute('content', theme.metaThemeColor);
@@ -114,7 +108,7 @@ export default function App() {
 
   const handleShare = useCallback(async () => {
     const shareUrl = window.location.href;
-    const shareTitle = 'BARA × SETIANI | The Wedding Invitation';
+    const shareTitle = 'Kabar dari Laut — Bara & Setiani';
     try {
       if (navigator.share) {
         await navigator.share({
@@ -132,17 +126,14 @@ export default function App() {
   }, [locale, showToast]);
 
   return (
-    <div className="relative min-h-screen bg-[#060608] text-[#f6f1e6] selection:bg-[#ff1a24] selection:text-white">
-      {/* 2.5D Floating Gold Dust & Red Saber Sparks Canvas */}
+    <div className="relative min-h-screen watercolor-parchment-bg text-[#2c2428] selection:bg-[#42b9b2]/30 selection:text-[#7b1831]">
+      {/* Subtle Coastal Watercolor Sparkles */}
       <AmbientParticles25D />
 
-      {/* Opening Curtain Preloader */}
+      {/* Opening Woven Tenun Curtain Preloader */}
       <Preloader locale={locale} guestName={guestName} onEnter={handleEnterInvitation} />
 
-      {/* Desktop Gold × Red Saber Precision Cursor */}
-      <CustomCursor />
-
-      {/* Fixed HUD Chrome & Full-Screen Drawer */}
+      {/* Minimal Floating Coastal HUD & Parchment Menu Drawer */}
       <HudHeaderDrawer
         locale={locale}
         onChangeLocale={setLocale}
@@ -158,17 +149,14 @@ export default function App() {
       />
 
       <main className="relative z-10">
-        {/* 0. 5-ACT SCROLL-SCRUBBED 2.5D MORPH JOURNEY (KABAR DARI LAUT -> TARAKAN PIER) */}
+        {/* 1. 5-ACT SCROLLABLE MORPH STORY ("Kabar dari laut" -> Tarakan Pier) */}
         <MorphScrollExperience
           locale={locale}
           activeThemeId={activeThemeId}
           guestName={guestName}
         />
 
-        {/* TBHX Kinetic Ticker Ribbon */}
-        <SaberTickerRibbon variant="gold" />
-
-        {/* 1. 5-PLANE 2.5D HERO STUDIO + 4-THEME PNG VISUAL SELECTOR */}
+        {/* 2. 4-SUASANA PREWEDDING PNG PORTRAIT STUDIO */}
         <HeroStage
           locale={locale}
           activeThemeId={activeThemeId}
@@ -177,24 +165,21 @@ export default function App() {
           onShare={handleShare}
         />
 
-        {/* 2. PREWEDDING VIDEO BAND + FULLSCREEN FILM MODAL */}
+        {/* 3. PREWEDDING FILM BAND + FULLSCREEN PLAYER */}
         <PreweddingVideoBand locale={locale} onShare={handleShare} />
 
-        {/* 3–6. OBSIDIAN ARCHITECTURAL GRID ZONE WITH SCROLL-SCRUBBED RED SABER + GOLD X-STROKES */}
-        <div className="relative overflow-hidden tbhx-obsidian-grid">
-          <AnimatedStrokeBg />
+        {/* 4–7. WARM WATERCOLOR PARCHMENT CONTENT ZONE */}
+        <div className="relative watercolor-parchment-bg">
           <ScheduleSection locale={locale} />
-          <TrustValueHud locale={locale} />
           <StorySection
             locale={locale}
             onOpenStoryTimeline={() => setStoryModalOpen(true)}
           />
           <CoupleFamilySection locale={locale} onOpenNote={setActiveNote} />
-          <SaberTickerRibbon variant="saber" />
           <MomentsRosterSection locale={locale} />
         </div>
 
-        {/* 7. RSVP & LIVE GUESTBOOK */}
+        {/* 8. STARLIT NIGHT RSVP & LIVE WISHES */}
         <RsvpWishesSection
           locale={locale}
           guestName={guestName}
@@ -202,7 +187,7 @@ export default function App() {
         />
       </main>
 
-      {/* 8. FOOTER + GUEST LINK GENERATOR */}
+      {/* 9. FOOTER + GUEST LINK GENERATOR */}
       <Footer locale={locale} onShare={handleShare} />
 
       {/* MODALS */}
@@ -227,7 +212,7 @@ export default function App() {
         <div
           role="status"
           style={{ zIndex: 'var(--z-modal)' as unknown as number }}
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#08080c] border-2 border-[#ff1a24] text-[#faebb2] px-6 py-3 u-font-oswald text-xs tracking-[0.22em] shadow-[0_0_24px_rgba(255,26,36,0.55)]"
+          className="fixed bottom-6 left-1/2 -translate-x-1/2 rounded-full bg-[#7b1831] border border-[#f2d48f] text-[#faf5eb] px-6 py-3 text-xs font-bold tracking-wider shadow-2xl"
         >
           {toastMsg}
         </div>

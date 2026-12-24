@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Volume2, VolumeX, ArrowUpRight } from 'lucide-react';
+import { Play, VolumeX } from 'lucide-react';
 import { Locale, WEDDING_DATA } from '../../data/wedding';
 
 interface PreloaderProps {
@@ -9,6 +9,11 @@ interface PreloaderProps {
   onEnter: (withMusic: boolean) => void;
 }
 
+/**
+ * Exact 00:00 Opening Screen from the reference video:
+ * Full-bleed Coral Pink, Seafoam Turquoise, Warm Cream & Gold Woven Tenun Curtain,
+ * Maroon Calligraphy "Kabar dari laut" with white halo, Parchment Guest Card, and Play/Open Button!
+ */
 export function Preloader({ locale, guestName, onEnter }: PreloaderProps) {
   const [progress, setProgress] = useState(0);
   const [ready, setReady] = useState(false);
@@ -35,9 +40,9 @@ export function Preloader({ locale, guestName, onEnter }: PreloaderProps) {
           setReady(true);
           return 100;
         }
-        return prev + 4;
+        return prev + 5;
       });
-    }, 20);
+    }, 18);
 
     return () => {
       window.clearInterval(timer);
@@ -52,7 +57,7 @@ export function Preloader({ locale, guestName, onEnter }: PreloaderProps) {
     onEnter(withMusic);
     window.setTimeout(() => {
       setVisible(false);
-    }, 650);
+    }, 600);
   };
 
   return (
@@ -65,181 +70,124 @@ export function Preloader({ locale, guestName, onEnter }: PreloaderProps) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           style={{ zIndex: 'var(--z-preloader)' as unknown as number }}
-          className="fixed inset-0 bg-[#060608] text-[#f6f1e6] flex flex-col justify-between overflow-hidden select-none tbhx-obsidian-grid"
-          aria-label="Wedding Invitation Opening Screen"
+          className="fixed inset-0 bg-[#f7f0e2] text-[#2c2428] flex flex-col justify-between overflow-hidden select-none"
+          aria-label="Kabar dari Laut — Pembuka Undangan"
         >
-          {/* Glowing Dual Red Saber & Metallic Gold X-Blades */}
+          {/* Full-Bleed Pink, Turquoise, Cream & Gold Woven Tenun Curtain Backdrop */}
           <svg
-            className="absolute inset-0 w-full h-full pointer-events-none"
-            viewBox="0 0 1440 900"
-            preserveAspectRatio="none"
+            aria-hidden="true"
+            viewBox="0 0 800 1000"
+            preserveAspectRatio="xMidYMid slice"
+            className="pointer-events-none absolute inset-0 w-full h-full"
           >
             <defs>
-              <filter id="preSaberGlow" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="8" result="b" />
-                <feMerge>
-                  <feMergeNode in="b" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
+              <pattern id="preloaderTenun" width="110" height="110" patternUnits="userSpaceOnUse">
+                <rect width="110" height="110" fill="#f7f0e2" />
+                <rect x="0" y="0" width="38" height="110" fill="#ec8b93" />
+                <rect x="60" y="0" width="32" height="110" fill="#44bbb4" />
+                <rect x="0" y="24" width="110" height="28" fill="#44bbb4" opacity="0.6" />
+                <rect x="0" y="72" width="110" height="20" fill="#ec8b93" opacity="0.56" />
+                <line x1="38" y1="0" x2="38" y2="110" stroke="#c99c4d" strokeWidth="3.5" />
+                <line x1="60" y1="0" x2="60" y2="110" stroke="#c99c4d" strokeWidth="3" />
+                <line x1="92" y1="0" x2="92" y2="110" stroke="#c99c4d" strokeWidth="3" />
+                <line x1="0" y1="24" x2="110" y2="24" stroke="#c99c4d" strokeWidth="2.4" />
+                <line x1="0" y1="52" x2="110" y2="52" stroke="#c99c4d" strokeWidth="2.4" />
+                <polygon points="19,29 29,38 19,47 9,38" fill="none" stroke="#f7f0e2" strokeWidth="1.8" />
+                <polygon points="76,75 85,82 76,89 67,82" fill="none" stroke="#f7f0e2" strokeWidth="1.8" />
+              </pattern>
+              <linearGradient id="preloaderDrape" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#5c3e32" stopOpacity="0.32" />
+                <stop offset="22%" stopColor="#ffffff" stopOpacity="0.14" />
+                <stop offset="48%" stopColor="#5c3e32" stopOpacity="0.22" />
+                <stop offset="76%" stopColor="#ffffff" stopOpacity="0.16" />
+                <stop offset="100%" stopColor="#5c3e32" stopOpacity="0.32" />
+              </linearGradient>
             </defs>
-            <motion.line
-              x1="0"
-              y1="0"
-              x2="1440"
-              y2="900"
-              stroke="#ff1a24"
-              strokeWidth="4"
-              filter="url(#preSaberGlow)"
-              initial={{ pathLength: 0, opacity: 0.2 }}
-              animate={{ pathLength: 1, opacity: 0.72 }}
-              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            />
-            <motion.line
-              x1="0"
-              y1="0"
-              x2="1440"
-              y2="900"
-              stroke="#ffe4e6"
-              strokeWidth="1.1"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            />
-            <motion.line
-              x1="1440"
-              y1="0"
-              x2="0"
-              y2="900"
-              stroke="#d4af37"
-              strokeWidth="2.5"
-              initial={{ pathLength: 0, opacity: 0.2 }}
-              animate={{ pathLength: 1, opacity: 0.55 }}
-              transition={{ duration: 1.0, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            />
+            <rect width="800" height="1000" fill="url(#preloaderTenun)" />
+            <rect width="800" height="1000" fill="url(#preloaderDrape)" />
           </svg>
 
-          {/* Top Red Saber Beam Bar */}
-          <div className="relative z-10 w-full saber-beam" />
-
-          {/* Top bar */}
-          <div className="relative z-10 flex items-center justify-between px-6 sm:px-12 pt-5">
-            <span className="u-font-oswald text-xs tracking-[0.28em] text-[#d4af37]">
-              THE WEDDING INVITATION • {WEDDING_DATA.couple.displayDate}
+          {/* Top Bar */}
+          <div className="relative z-10 flex items-center justify-between px-6 sm:px-10 pt-6">
+            <span className="rounded-full bg-[#faf5eb]/90 border border-[#c99c4d]/60 px-4 py-1 u-font-serif font-semibold text-xs sm:text-sm tracking-[0.12em] text-[#7b1831]">
+              {WEDDING_DATA.couple.titleLine} • {WEDDING_DATA.couple.displayDate}
             </span>
             <button
               type="button"
               onClick={() => handleOpen(false)}
-              className="u-font-oswald text-xs tracking-[0.22em] text-[#f6f1e6]/60 hover:text-[#ff3340] transition-colors cursor-pointer"
+              className="rounded-full bg-[#faf5eb]/85 hover:bg-[#7b1831] hover:text-white border border-[#c99c4d]/60 px-4 py-1 u-font-body text-xs font-semibold text-[#7b1831] transition-colors cursor-pointer"
             >
-              SKIP INTRO →
+              Lewati →
             </button>
           </div>
 
-          {/* Centerpiece Monogram + Guest Card + CTA */}
+          {/* Centerpiece: Exact "Kabar dari laut" + Play/Open Button + Guest Card */}
           <div className="relative z-10 flex flex-col items-center justify-center text-center px-6">
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="mb-4"
-            >
-              <span className="inline-block u-bg-skew bg-[#ff1a24] px-5 py-1 text-xs u-font-oswald tracking-[0.28em] text-white font-bold shadow-[0_0_22px_rgba(255,26,36,0.75)]">
-                <span>{WEDDING_DATA.couple.hashtag} • RED SABER EDITION</span>
-              </span>
-            </motion.div>
-
             <motion.h1
-              initial={{ opacity: 0, scale: 0.92 }}
+              initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-              className="u-font-oswald font-bold tracking-[0.14em] text-5xl sm:text-7xl md:text-8xl leading-none"
+              transition={{ duration: 0.6 }}
+              className="u-font-script text-6xl sm:text-8xl md:text-[112px] leading-tight text-[#7b1831]"
+              style={{
+                WebkitTextStroke: '2.5px #fffaf0',
+                paintOrder: 'stroke fill',
+                textShadow: '0 6px 22px rgba(123, 24, 49, 0.25), 0 0 18px rgba(255, 250, 240, 0.95)',
+              }}
             >
-              <span className="text-gold-metallic">BARA</span>
-              <span
-                className="text-[#ff1a24] mx-3 sm:mx-5 inline-block tbhx-saber-pulse"
-                style={{ textShadow: '0 0 24px rgba(255,26,36,0.95)' }}
-              >
-                ×
-              </span>
-              <span className="text-gold-metallic">SETIANI</span>
+              {locale === 'id' ? 'Kabar dari laut' : 'Tidings from the Sea'}
             </motion.h1>
 
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: ready ? 1 : 0.45 }}
-              transition={{ duration: 0.4 }}
-              className="mt-5 max-w-xl u-font-oswald tracking-[0.24em] text-xs sm:text-sm text-[#faebb2]/85"
-            >
-              {WEDDING_DATA.couple.catchphrase[locale]}
-            </motion.p>
-
-            {/* Personalized Guest Card (?to=Nama+Tamu) with Gold Tactical Corners */}
+            {/* Parchment Guest Invitation Card */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: ready ? 1 : 0, y: ready ? 0 : 14 }}
-              transition={{ duration: 0.45, delay: 0.1 }}
-              className="relative mt-8 border border-[#d4af37]/45 bg-[#0c0c12]/90 backdrop-blur-sm px-7 py-5 max-w-md w-full shadow-[0_18px_45px_rgba(0,0,0,0.7)]"
+              transition={{ duration: 0.45 }}
+              className="mt-6 rounded-2xl bg-[#faf5eb]/94 backdrop-blur-sm border-2 border-[#c99c4d]/75 px-7 py-5 max-w-md w-full shadow-[0_18px_45px_rgba(74,45,38,0.22)]"
             >
-              <span aria-hidden="true" className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-[#ff1a24]" />
-              <span aria-hidden="true" className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-[#ff1a24]" />
-              <p className="u-font-oswald text-[11px] tracking-[0.3em] text-[#d4af37]">
-                {locale === 'id' ? 'KEPADA YTH. BAPAK / IBU / SAUDARA/I' : 'SPECIALLY INVITED GUEST'}
+              <p className="u-font-serif italic text-sm text-[#7b1831]">
+                {locale === 'id' ? 'Kepada Yth. Bapak / Ibu / Saudara/i' : 'Warmly Invited Guest'}
               </p>
-              <p className="mt-1.5 text-lg sm:text-xl font-bold tracking-wide text-white">
+              <p className="mt-1 u-font-serif font-bold text-2xl text-[#2c2428]">
                 {guestName || (locale === 'id' ? 'Tamu Undangan Terhormat' : 'Honored Guest & Partner')}
               </p>
-            </motion.div>
+              <p className="mt-2 text-xs text-[#5c4e52]">
+                {WEDDING_DATA.couple.displayDayCity[locale]}
+              </p>
 
-            {/* Enter Buttons */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: ready ? 1 : 0, y: ready ? 0 : 16 }}
-              transition={{ duration: 0.45, delay: 0.2 }}
-              className="mt-7 flex flex-wrap items-center justify-center gap-3"
-            >
-              <button
-                type="button"
-                onClick={() => handleOpen(true)}
-                className="saber-hover-btn group relative inline-flex items-center gap-3 bg-[#ff1a24] border border-[#ffe4e6]/30 hover:bg-[#d4af37] hover:text-black text-white px-7 py-3.5 u-font-oswald text-sm tracking-[0.24em] font-bold shadow-[0_0_24px_rgba(255,26,36,0.55)] cursor-pointer"
-              >
-                <Volume2 className="w-4 h-4" />
-                <span>{locale === 'id' ? 'BUKA UNDANGAN' : 'OPEN INVITATION'}</span>
-                <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </button>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => handleOpen(true)}
+                  className="maritime-btn inline-flex items-center gap-2.5 rounded-full bg-[#7b1831] hover:bg-[#98213f] text-[#faf5eb] px-7 py-3 u-font-body text-xs tracking-[0.14em] uppercase font-bold shadow-lg cursor-pointer"
+                >
+                  <Play className="w-4 h-4 fill-current" />
+                  <span>{locale === 'id' ? 'Buka Undangan' : 'Open Invitation'}</span>
+                </button>
 
-              <button
-                type="button"
-                onClick={() => handleOpen(false)}
-                className="saber-hover-btn inline-flex items-center gap-2 border border-[#d4af37]/50 hover:border-[#ff1a24] text-[#faebb2] hover:text-white bg-black/75 px-5 py-3.5 u-font-oswald text-xs tracking-[0.22em] cursor-pointer"
-              >
-                <VolumeX className="w-3.5 h-3.5" />
-                <span>{locale === 'id' ? 'TANPA SUARA' : 'ENTER MUTED'}</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => handleOpen(false)}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#c99c4d] bg-white/80 hover:bg-[#42b9b2] hover:text-white hover:border-[#42b9b2] text-[#5c4e52] px-4 py-3 u-font-body text-xs font-semibold transition-colors cursor-pointer"
+                >
+                  <VolumeX className="w-3.5 h-3.5" />
+                  <span>{locale === 'id' ? 'Tanpa Suara' : 'Muted'}</span>
+                </button>
+              </div>
             </motion.div>
           </div>
 
-          {/* Bottom TBHX Red Saber Loading Bar */}
-          <div className="relative z-10 px-6 sm:px-12 pb-7">
-            <div className="w-full h-[3px] bg-[#d4af37]/20 mb-3 overflow-hidden">
-              <div
-                className="h-full transition-all duration-75"
-                style={{
-                  width: `${progress}%`,
-                  background: 'linear-gradient(90deg, #d4af37 0%, #ff1a24 72%, #ffe4e6 100%)',
-                  boxShadow: '0 0 16px rgba(255, 26, 36, 0.9)',
-                }}
-              />
-            </div>
-            <div className="flex items-center justify-between u-font-oswald text-xs tracking-[0.28em]">
-              <span className="text-[#d4af37]/80">
-                {ready
-                  ? locale === 'id'
-                    ? 'TRUST VALUE TERKUNCI — KLIK UNTUK MASUK'
-                    : 'TRUST VALUE LOCKED — CLICK TO ENTER'
-                  : 'INITIALIZING 2.5D STAGE'}
-              </span>
-              <span className="text-[#ff3340] font-bold text-sm">{progress}%</span>
+          {/* Bottom Progress Strip */}
+          <div className="relative z-10 px-6 sm:px-10 pb-6">
+            <div className="max-w-md mx-auto bg-[#faf5eb]/90 rounded-full p-1.5 border border-[#c99c4d]/50 shadow-sm">
+              <div className="w-full h-1.5 bg-[#e6d6bc] rounded-full overflow-hidden">
+                <div
+                  className="h-full rounded-full transition-all duration-75"
+                  style={{
+                    width: `${progress}%`,
+                    background: 'linear-gradient(90deg, #42b9b2 0%, #c99c4d 55%, #7b1831 100%)',
+                  }}
+                />
+              </div>
             </div>
           </div>
         </motion.div>

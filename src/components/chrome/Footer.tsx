@@ -34,42 +34,34 @@ export function Footer({ locale, onShare }: FooterProps) {
   };
 
   return (
-    <footer id="footer" className="relative z-10 bg-[#040406] text-[#f6f1e6]">
-      <div className="saber-beam" />
-      <div className="h-2 w-full bg-[repeating-linear-gradient(-45deg,#d4af37,#d4af37_14px,#060608_14px,#060608_28px)] opacity-65" />
+    <footer id="footer" className="relative z-10 bg-[#faf5eb] text-[#2c2428]">
+      <div className="tenun-border-strip w-full" />
 
-      <div className="max-w-5xl mx-auto px-5 sm:px-10 py-14 sm:py-16 text-center">
-        <p className="u-font-oswald text-xs tracking-[0.34em] text-[#d4af37]">
-          THANK YOU FOR CELEBRATING WITH US
+      <div className="max-w-4xl mx-auto px-5 sm:px-10 py-14 sm:py-16 text-center">
+        <p className="u-font-serif italic text-base text-[#42b9b2]">
+          {locale === 'id' ? 'Terima kasih atas doa dan kehadirannya' : 'Thank you for celebrating with us'}
         </p>
 
-        <div className="mt-3 u-font-oswald font-bold text-4xl sm:text-6xl tracking-[0.14em]">
-          <span className="text-gold-metallic">BARA</span>{' '}
-          <span
-            className="text-[#ff1a24]"
-            style={{ textShadow: '0 0 20px rgba(255,26,36,0.85)' }}
-          >
-            ×
-          </span>{' '}
-          <span className="text-gold-metallic">SETIANI</span>
+        <div className="mt-2 u-font-script text-6xl sm:text-7xl text-[#7b1831]">
+          Bara &amp; Setiani
         </div>
 
-        <p className="mt-2 u-font-oswald text-xs sm:text-sm tracking-[0.26em] text-[#faebb2]/65">
+        <p className="mt-2 u-font-serif text-base text-[#5c4e52]">
           {WEDDING_DATA.couple.displayDayCity[locale]}
         </p>
 
-        <div className="mt-8">
-          <span className="inline-block u-bg-skew bg-[#ff1a24] text-white px-6 py-1.5 u-font-oswald text-xs tracking-[0.28em] font-bold shadow-[0_0_18px_rgba(255,26,36,0.65)]">
-            <span>{WEDDING_DATA.couple.hashtag}</span>
+        <div className="mt-5">
+          <span className="inline-block rounded-full bg-[#42b9b2]/15 border border-[#42b9b2]/40 text-[#2a7f7c] px-5 py-1 text-xs font-bold tracking-wider">
+            {WEDDING_DATA.couple.hashtag}
           </span>
         </div>
 
         {/* Built-in Personalized Guest Link Generator */}
-        <div className="mt-8 max-w-xl mx-auto bg-[#0c0c12] border border-[#d4af37]/30 p-4 sm:p-5 text-left">
-          <p className="u-font-oswald text-[11px] tracking-[0.24em] text-[#d4af37] mb-2">
+        <div className="mt-8 max-w-xl mx-auto rounded-2xl bg-white border border-[#c99c4d]/45 p-4 sm:p-5 text-left shadow-sm">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#7b1831] mb-2">
             {locale === 'id'
-              ? 'GENERATOR LINK NAMA TAMU (?to=Nama)'
-              : 'PERSONAL GUEST LINK GENERATOR (?to=Name)'}
+              ? 'Buat Link Undangan Personal (?to=Nama)'
+              : 'Personal Guest Link Generator (?to=Name)'}
           </p>
           <div className="flex flex-col sm:flex-row gap-2">
             <input
@@ -81,30 +73,30 @@ export function Footer({ locale, onShare }: FooterProps) {
                   ? 'Ketik nama tamu, misal: Dimas & Partner'
                   : 'Type guest name, e.g. Dimas & Partner'
               }
-              className="flex-1 bg-[#060608] border border-[#d4af37]/30 focus:border-[#ff1a24] px-3.5 py-2 text-xs text-white focus:outline-none"
+              className="flex-1 rounded-xl bg-[#faf5eb] border border-[#d6c29f] focus:border-[#42b9b2] px-3.5 py-2 text-xs text-[#2c2428] focus:outline-none"
             />
             <button
               type="button"
               onClick={handleCopyInviteLink}
-              className={`saber-hover-btn inline-flex items-center justify-center gap-1.5 px-4 py-2 u-font-oswald text-xs tracking-[0.2em] font-bold cursor-pointer ${
+              className={`maritime-btn inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold uppercase tracking-wider cursor-pointer ${
                 copiedLink
-                  ? 'bg-[#d4af37] text-black'
-                  : 'bg-[#ff1a24] hover:bg-[#d4af37] hover:text-black text-white'
+                  ? 'bg-[#42b9b2] text-white'
+                  : 'bg-[#7b1831] text-[#faf5eb]'
               }`}
             >
               {copiedLink ? <Check className="w-3.5 h-3.5" /> : <Link2 className="w-3.5 h-3.5" />}
-              <span>{copiedLink ? 'COPIED!' : 'COPY LINK'}</span>
+              <span>{copiedLink ? 'Tersalin!' : 'Salin Link'}</span>
             </button>
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-[#d4af37]/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#f6f1e6]/55 u-font-roboto">
-          <span>© 2027 BARA × SETIANI WEDDING INVITATION • BLACK × GOLD × RED SABER 2.5D</span>
+        <div className="mt-10 pt-6 border-t border-[#c99c4d]/30 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#5c4e52]">
+          <span>© 2027 Kabar dari Laut — Bara &amp; Setiani Wedding Invitation</span>
           <a
             href="#morph"
-            className="inline-flex items-center gap-2 u-font-oswald tracking-[0.22em] text-[#d4af37] hover:text-[#ff3340] transition-colors"
+            className="inline-flex items-center gap-1.5 font-bold uppercase tracking-wider text-[#7b1831] hover:text-[#42b9b2] transition-colors"
           >
-            <span>REPLAY MORPH JOURNEY</span>
+            <span>Putar Ulang dari Awal</span>
             <ArrowUp className="w-4 h-4" />
           </a>
         </div>

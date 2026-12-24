@@ -2,7 +2,6 @@ import { FormEvent, useEffect, useState } from 'react';
 import { Send, CheckCircle2, Gift, Users, Heart } from 'lucide-react';
 import { InitialWish, Locale, WEDDING_DATA } from '../../data/wedding';
 import { SectionHeader } from '../ui/SectionHeader';
-import { Tilt25D } from '../ui/Tilt25D';
 
 interface RsvpWishesSectionProps {
   locale: Locale;
@@ -21,7 +20,7 @@ export function RsvpWishesSection({ locale, guestName, onOpenGift }: RsvpWishesS
         if (Array.isArray(parsed) && parsed.length > 0) return parsed;
       }
     } catch {
-      // ignore storage errors
+      // ignore
     }
     return WEDDING_DATA.initialWishes;
   });
@@ -76,206 +75,191 @@ export function RsvpWishesSection({ locale, guestName, onOpenGift }: RsvpWishesS
   return (
     <section
       id="rsvp"
-      className="relative z-10 bg-[#050507] text-[#f6f1e6] py-20 sm:py-28 px-5 sm:px-10 tbhx-obsidian-grid"
+      className="relative z-10 scroll-mt-16 starlit-night-bg text-[#faf5eb] pt-24 sm:pt-28 pb-20 sm:pb-28 px-5 sm:px-10"
     >
-      <div className="absolute inset-x-0 top-0 saber-beam" />
-      <div className="max-w-6xl mx-auto">
+      <div className="tenun-border-strip absolute inset-x-0 top-0" />
+      <div className="max-w-5xl mx-auto">
         <SectionHeader
-          title="RSVP & WISHES"
-          subtitle={locale === 'id' ? 'KONFIRMASI KEHADIRAN & UCAPAN DOA' : 'CONFIRM ATTENDANCE & LEAVE YOUR BLESSINGS'}
-          color="gold"
-          actionLabel={locale === 'id' ? 'KIRIM TANDA KASIH' : 'WEDDING GIFT'}
+          scriptEyebrow="Doa & Kehadiran"
+          title={locale === 'id' ? 'RSVP & Ucapan' : 'RSVP & Wishes'}
+          subtitle={
+            locale === 'id'
+              ? 'Kehadiran dan doa restu Anda adalah kebahagiaan terbesar bagi kami.'
+              : 'Your presence and blessings are our greatest joy.'
+          }
+          theme="night"
+          actionLabel={locale === 'id' ? 'Kirim Tanda Kasih' : 'Wedding Gift'}
           onAction={onOpenGift}
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
-          {/* LEFT 5 COLS: 2.5D TILT RSVP FORM */}
-          <div className="lg:col-span-5">
-            <Tilt25D maxTilt={3.5}>
-              <div className="bg-[#0d0d13]/95 border border-[#d4af37]/35 p-6 sm:p-8 shadow-[0_24px_60px_rgba(0,0,0,0.7)]">
-                <h3 className="u-font-oswald font-bold text-2xl tracking-[0.08em] text-[#ff3340] mb-5">
-                  {locale === 'id' ? 'KONFIRMASI KEHADIRAN' : 'ATTENDANCE FORM'}
-                </h3>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          {/* LEFT 5 COLS: PARCHMENT RSVP FORM */}
+          <div className="lg:col-span-5 rounded-3xl bg-[#faf5eb] text-[#2c2428] border-2 border-[#c99c4d]/70 p-6 sm:p-8 shadow-2xl">
+            <h3 className="u-font-serif font-bold text-2xl text-[#7b1831] mb-5">
+              {locale === 'id' ? 'Konfirmasi Kehadiran' : 'Confirm Attendance'}
+            </h3>
 
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div>
-                    <label
-                      htmlFor="rsvp-name"
-                      className="block u-font-oswald text-xs tracking-[0.22em] text-[#d4af37] mb-1.5"
-                    >
-                      {locale === 'id' ? 'NAMA LENGKAP' : 'YOUR FULL NAME'}
-                    </label>
-                    <input
-                      id="rsvp-name"
-                      type="text"
-                      required
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder={locale === 'id' ? 'Contoh: Budi Santoso' : 'e.g. Alex Pratama'}
-                      className="w-full bg-[#060608] border border-[#d4af37]/35 focus:border-[#ff1a24] px-4 py-3 text-sm text-white placeholder:text-white/35 focus:outline-none transition-colors"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-3">
-                    <button
-                      type="button"
-                      onClick={() => setAttendance('attending')}
-                      className={`py-3 u-font-oswald text-xs tracking-[0.2em] border font-bold transition-all cursor-pointer ${
-                        attendance === 'attending'
-                          ? 'bg-[#ff1a24] border-[#ffe4e6]/40 text-white shadow-[0_0_16px_rgba(255,26,36,0.65)]'
-                          : 'bg-[#060608] border-[#d4af37]/35 text-[#faebb2]/70 hover:border-[#faebb2]'
-                      }`}
-                    >
-                      {locale === 'id' ? '✓ AKAN HADIR' : '✓ JOYFULLY ACCEPT'}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setAttendance('declined')}
-                      className={`py-3 u-font-oswald text-xs tracking-[0.2em] border font-bold transition-all cursor-pointer ${
-                        attendance === 'declined'
-                          ? 'bg-[#d4af37] border-[#faebb2] text-black'
-                          : 'bg-[#060608] border-[#d4af37]/35 text-[#faebb2]/70 hover:border-[#faebb2]'
-                      }`}
-                    >
-                      {locale === 'id' ? '✕ BERHALANGAN' : '✕ REGRETFULLY DECLINE'}
-                    </button>
-                  </div>
-
-                  {attendance === 'attending' && (
-                    <div>
-                      <label
-                        htmlFor="rsvp-guests"
-                        className="block u-font-oswald text-xs tracking-[0.22em] text-[#d4af37] mb-1.5"
-                      >
-                        {locale === 'id' ? 'JUMLAH TAMU' : 'NUMBER OF GUESTS'}
-                      </label>
-                      <select
-                        id="rsvp-guests"
-                        value={guests}
-                        onChange={(e) => setGuests(Number(e.target.value))}
-                        className="w-full bg-[#060608] border border-[#d4af37]/35 focus:border-[#ff1a24] px-4 py-3 text-sm text-white focus:outline-none"
-                      >
-                        {[1, 2, 3, 4].map((num) => (
-                          <option key={num} value={num}>
-                            {num} {locale === 'id' ? 'Orang' : num === 1 ? 'Guest' : 'Guests'}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  )}
-
-                  <div>
-                    <label
-                      htmlFor="rsvp-message"
-                      className="block u-font-oswald text-xs tracking-[0.22em] text-[#d4af37] mb-1.5"
-                    >
-                      {locale === 'id' ? 'UCAPAN & DOA UNTUK BARA & SETIANI' : 'WISHES FOR BARA & SETIANI'}
-                    </label>
-                    <textarea
-                      id="rsvp-message"
-                      rows={4}
-                      required
-                      value={message}
-                      onChange={(e) => setMessage(e.target.value)}
-                      placeholder={
-                        locale === 'id'
-                          ? 'Tuliskan doa terbaik Anda untuk kedua mempelai...'
-                          : 'Write your warmest wishes for the couple...'
-                      }
-                      className="w-full bg-[#060608] border border-[#d4af37]/35 focus:border-[#ff1a24] px-4 py-3 text-sm text-white placeholder:text-white/35 focus:outline-none resize-none"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="saber-hover-btn w-full inline-flex items-center justify-center gap-2.5 bg-[#ff1a24] hover:bg-[#d4af37] hover:text-black text-white py-3.5 u-font-oswald text-sm tracking-[0.24em] font-bold shadow-[0_0_20px_rgba(255,26,36,0.5)] cursor-pointer"
-                  >
-                    <Send className="w-4 h-4" />
-                    <span>{locale === 'id' ? 'KIRIM RSVP & UCAPAN' : 'SEND RSVP & WISH'}</span>
-                  </button>
-
-                  {submitted && (
-                    <div className="flex items-center gap-2 bg-[#d4af37]/15 border border-[#d4af37]/55 px-4 py-3 text-xs text-[#faebb2] font-semibold">
-                      <CheckCircle2 className="w-4 h-4 shrink-0 text-[#d4af37]" />
-                      <span>
-                        {locale === 'id'
-                          ? 'Terima kasih! Konfirmasi dan doa Anda sudah tersimpan.'
-                          : 'Thank you! Your RSVP and blessing have been recorded.'}
-                      </span>
-                    </div>
-                  )}
-                </form>
-
-                {/* Wedding Gift Shortcut Card */}
-                <div className="mt-6 pt-6 border-t border-[#d4af37]/20 flex items-center justify-between gap-4">
-                  <div>
-                    <p className="u-font-oswald text-xs tracking-[0.22em] text-[#d4af37]">
-                      DIGITAL ENVELOPE
-                    </p>
-                    <p className="text-xs text-[#f6f1e6]/70 mt-0.5">
-                      {locale === 'id' ? 'Ingin mengirim tanda kasih?' : 'Wish to send a wedding gift?'}
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={onOpenGift}
-                    className="saber-hover-btn inline-flex items-center gap-2 border border-[#d4af37] text-[#faebb2] hover:bg-[#d4af37] hover:text-black px-4 py-2 u-font-oswald text-xs tracking-[0.2em] font-bold cursor-pointer shrink-0"
-                  >
-                    <Gift className="w-3.5 h-3.5" />
-                    <span>{locale === 'id' ? 'BUKA GIFT' : 'OPEN GIFT'}</span>
-                  </button>
-                </div>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <label htmlFor="rsvp-name" className="block text-xs font-bold uppercase tracking-wider text-[#5c4e52] mb-1.5">
+                  {locale === 'id' ? 'Nama Lengkap' : 'Full Name'}
+                </label>
+                <input
+                  id="rsvp-name"
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder={locale === 'id' ? 'Contoh: Budi Santoso' : 'e.g. Budi Santoso'}
+                  className="w-full rounded-xl bg-white border border-[#d6c29f] focus:border-[#42b9b2] px-4 py-3 text-sm text-[#2c2428] focus:outline-none"
+                />
               </div>
-            </Tilt25D>
+
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setAttendance('attending')}
+                  className={`py-2.5 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
+                    attendance === 'attending'
+                      ? 'bg-[#42b9b2] border-[#42b9b2] text-white'
+                      : 'bg-white border-[#d6c29f] text-[#5c4e52] hover:border-[#42b9b2]'
+                  }`}
+                >
+                  {locale === 'id' ? '✓ Akan Hadir' : '✓ Attending'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAttendance('declined')}
+                  className={`py-2.5 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
+                    attendance === 'declined'
+                      ? 'bg-[#7b1831] border-[#7b1831] text-white'
+                      : 'bg-white border-[#d6c29f] text-[#5c4e52] hover:border-[#7b1831]'
+                  }`}
+                >
+                  {locale === 'id' ? '✕ Berhalangan' : '✕ Unable to Attend'}
+                </button>
+              </div>
+
+              {attendance === 'attending' && (
+                <div>
+                  <label htmlFor="rsvp-guests" className="block text-xs font-bold uppercase tracking-wider text-[#5c4e52] mb-1.5">
+                    {locale === 'id' ? 'Jumlah Tamu' : 'Number of Guests'}
+                  </label>
+                  <select
+                    id="rsvp-guests"
+                    value={guests}
+                    onChange={(e) => setGuests(Number(e.target.value))}
+                    className="w-full rounded-xl bg-white border border-[#d6c29f] focus:border-[#42b9b2] px-4 py-3 text-sm text-[#2c2428] focus:outline-none"
+                  >
+                    {[1, 2, 3, 4].map((num) => (
+                      <option key={num} value={num}>
+                        {num} {locale === 'id' ? 'Orang' : num === 1 ? 'Guest' : 'Guests'}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
+              <div>
+                <label htmlFor="rsvp-message" className="block text-xs font-bold uppercase tracking-wider text-[#5c4e52] mb-1.5">
+                  {locale === 'id' ? 'Ucapan & Doa' : 'Wishes & Prayers'}
+                </label>
+                <textarea
+                  id="rsvp-message"
+                  rows={4}
+                  required
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder={
+                    locale === 'id'
+                      ? 'Tuliskan doa terbaik untuk Bara & Setiani...'
+                      : 'Write your warmest blessing for Bara & Setiani...'
+                  }
+                  className="w-full rounded-xl bg-white border border-[#d6c29f] focus:border-[#42b9b2] px-4 py-3 text-sm text-[#2c2428] focus:outline-none resize-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="maritime-btn w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#7b1831] text-[#faf5eb] py-3.5 text-xs tracking-[0.14em] uppercase font-bold cursor-pointer"
+              >
+                <Send className="w-4 h-4" />
+                <span>{locale === 'id' ? 'Kirim Ucapan & RSVP' : 'Send RSVP & Wish'}</span>
+              </button>
+
+              {submitted && (
+                <div className="flex items-center gap-2 rounded-xl bg-[#42b9b2]/15 border border-[#42b9b2]/45 px-4 py-3 text-xs text-[#2a7f7c] font-semibold">
+                  <CheckCircle2 className="w-4 h-4 shrink-0" />
+                  <span>
+                    {locale === 'id'
+                      ? 'Terima kasih! Doa dan konfirmasi Anda telah tersimpan.'
+                      : 'Thank you! Your RSVP and blessing have been saved.'}
+                  </span>
+                </div>
+              )}
+            </form>
+
+            <div className="mt-6 pt-5 border-t border-[#e2d3b8] flex items-center justify-between gap-4">
+              <div>
+                <p className="u-font-serif font-bold text-base text-[#7b1831]">Tanda Kasih</p>
+                <p className="text-xs text-[#5c4e52]">
+                  {locale === 'id' ? 'Amplop digital & alamat kado' : 'Digital gift & address'}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={onOpenGift}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#7b1831] text-[#7b1831] hover:bg-[#7b1831] hover:text-white px-4 py-2 text-xs font-bold transition-colors cursor-pointer shrink-0"
+              >
+                <Gift className="w-3.5 h-3.5" />
+                <span>Buka</span>
+              </button>
+            </div>
           </div>
 
-          {/* RIGHT 7 COLS: LIVE GUESTBOOK WALL */}
+          {/* RIGHT 7 COLS: LIVE WISHES WALL */}
           <div className="lg:col-span-7 flex flex-col">
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-5 bg-[#0d0d13] border border-[#d4af37]/30 px-5 py-3.5">
-              <div className="flex items-center gap-2.5 u-font-oswald text-sm tracking-[0.18em] text-[#faebb2]">
-                <Heart className="w-4 h-4 text-[#ff1a24] fill-[#ff1a24] drop-shadow-[0_0_8px_#ff1a24]" />
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-4 rounded-2xl bg-white/10 border border-[#f2d48f]/30 px-5 py-3.5 backdrop-blur-sm">
+              <div className="flex items-center gap-2 text-sm font-semibold text-[#faf5eb]">
+                <Heart className="w-4 h-4 text-[#e8848c] fill-[#e8848c]" />
                 <span>
-                  {wishes.length} {locale === 'id' ? 'UCAPAN TERKIRIM' : 'WISHES RECEIVED'}
+                  {wishes.length} {locale === 'id' ? 'Ucapan Terkirim' : 'Wishes Received'}
                 </span>
               </div>
-              <div className="flex items-center gap-2 u-font-oswald text-xs tracking-[0.2em] text-[#d4af37] font-bold">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#88ddd2]">
                 <Users className="w-4 h-4" />
                 <span>
-                  {totalAttendingGuests} {locale === 'id' ? 'TAMU TERKONFIRMASI' : 'CONFIRMED GUESTS'}
+                  {totalAttendingGuests} {locale === 'id' ? 'Tamu Terkonfirmasi' : 'Confirmed Guests'}
                 </span>
               </div>
             </div>
 
-            <div className="space-y-4 max-h-[540px] overflow-y-auto pr-1">
+            <div className="space-y-3.5 max-h-[540px] overflow-y-auto pr-1">
               {wishes.map((w) => (
                 <article
                   key={w.id}
-                  className="bg-[#0d0d13] border border-[#d4af37]/20 border-l-4 border-l-[#ff1a24] p-5 transition-all hover:border-[#d4af37]/50 hover:bg-[#13131b]"
+                  className="rounded-2xl bg-white/10 border border-white/15 p-5 backdrop-blur-sm"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <div className="flex items-center gap-2.5">
-                      <h4 className="u-font-oswald font-bold text-lg tracking-[0.08em] text-[#faebb2]">
-                        {w.name}
-                      </h4>
+                      <h4 className="u-font-serif font-bold text-xl text-[#f2d48f]">{w.name}</h4>
                       <span
-                        className={`px-2 py-0.5 u-font-oswald text-[10px] tracking-[0.18em] font-bold ${
+                        className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
                           w.attendance === 'attending'
-                            ? 'bg-[#ff1a24]/20 text-[#ff6670] border border-[#ff1a24]/40'
-                            : 'bg-[#d4af37]/15 text-[#faebb2] border border-[#d4af37]/35'
+                            ? 'bg-[#42b9b2]/25 text-[#88ddd2]'
+                            : 'bg-[#e8848c]/25 text-[#f5b7be]'
                         }`}
                       >
                         {w.attendance === 'attending'
-                          ? `${locale === 'id' ? 'HADIR' : 'ATTENDING'} (${w.guests})`
+                          ? `${locale === 'id' ? 'Hadir' : 'Attending'} (${w.guests})`
                           : locale === 'id'
-                            ? 'DOA DARI JAUH'
-                            : 'SENDING WISHES'}
+                            ? 'Doa dari Jauh'
+                            : 'Sending Wishes'}
                       </span>
                     </div>
-                    <span className="u-font-oswald text-xs tracking-[0.2em] text-[#d4af37]/60">
-                      {w.createdAt}
-                    </span>
+                    <span className="text-xs text-[#faf5eb]/55">{w.createdAt}</span>
                   </div>
-                  <p className="text-sm text-[#f6f1e6]/80 leading-relaxed">{w.message}</p>
+                  <p className="text-sm text-[#faf5eb]/90 leading-relaxed">{w.message}</p>
                 </article>
               ))}
             </div>

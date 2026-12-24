@@ -43,42 +43,40 @@ export function StoryTimelineModal({ open, locale, onClose }: StoryTimelineModal
           key="story-timeline-modal"
           role="dialog"
           aria-modal="true"
-          aria-label="Bara & Setiani Story Timeline"
+          aria-label="Timeline Kisah Bara & Setiani"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           style={{ zIndex: 'var(--z-modal)' as unknown as number }}
-          className="fixed inset-0 bg-black/95 text-[#f6f1e6] overflow-y-auto p-4 sm:p-8 flex items-center justify-center"
+          className="fixed inset-0 bg-[#1a1533]/90 backdrop-blur-sm text-[#2c2428] overflow-y-auto p-4 sm:p-8 flex items-center justify-center"
           onClick={onClose}
         >
           <motion.div
-            initial={{ y: 24, opacity: 0 }}
+            initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            exit={{ y: 24, opacity: 0 }}
+            exit={{ y: 20, opacity: 0 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-5xl bg-[#0a0a0f] border-2 border-[#d4af37]/55 overflow-hidden shadow-[0_0_55px_rgba(255,26,36,0.25)] my-auto"
+            className="w-full max-w-4xl rounded-3xl bg-[#faf5eb] border-2 border-[#c99c4d] overflow-hidden shadow-2xl my-auto"
           >
-            <div className="saber-beam-solid" />
-            <div className="flex items-center justify-between px-6 py-4 bg-[#060608] border-b border-[#d4af37]/25">
+            <div className="tenun-border-strip w-full" />
+            <div className="flex items-center justify-between px-6 py-4 bg-white/80 border-b border-[#c99c4d]/30">
               <div>
-                <p className="u-font-oswald text-[11px] tracking-[0.28em] text-[#ff3340]">
-                  STORY ARCHIVE • BARA × SETIANI
-                </p>
-                <h3 className="u-font-oswald font-bold text-2xl sm:text-3xl tracking-[0.08em] text-gold-metallic">
-                  {locale === 'id' ? '5 BABAK PERJALANAN CINTA' : '5 CHAPTERS OF OUR LOVE STORY'}
+                <p className="u-font-script text-2xl text-[#42b9b2] leading-none">Kabar dari laut</p>
+                <h3 className="u-font-serif font-bold text-2xl sm:text-3xl text-[#7b1831]">
+                  {locale === 'id' ? '5 Babak Perjalanan Cinta' : '5 Chapters of Our Journey'}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close story timeline"
-                className="w-10 h-10 bg-[#ff1a24] hover:bg-[#d4af37] hover:text-black text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="w-10 h-10 rounded-full bg-[#7b1831] hover:bg-[#42b9b2] text-white flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="grid grid-cols-5 border-b border-[#d4af37]/20 bg-[#060608]">
+            <div className="grid grid-cols-5 border-b border-[#c99c4d]/30 bg-[#f3e9d6]">
               {chapters.map((ch, idx) => {
                 const isActive = idx === activeIdx;
                 return (
@@ -86,18 +84,14 @@ export function StoryTimelineModal({ open, locale, onClose }: StoryTimelineModal
                     key={ch.id}
                     type="button"
                     onClick={() => handleSelectChapter(idx)}
-                    className={`py-3.5 px-2 text-center border-r last:border-r-0 border-[#d4af37]/15 transition-all cursor-pointer ${
+                    className={`py-3 px-2 text-center border-r last:border-r-0 border-[#c99c4d]/25 transition-colors cursor-pointer ${
                       isActive
-                        ? 'bg-[#ff1a24] text-white shadow-[inset_0_0_16px_rgba(0,0,0,0.3)]'
-                        : 'text-[#faebb2]/60 hover:bg-white/5 hover:text-[#faebb2]'
+                        ? 'bg-[#7b1831] text-[#faf5eb]'
+                        : 'text-[#5c4e52] hover:bg-white/60 hover:text-[#7b1831]'
                     }`}
                   >
-                    <span className="block u-font-oswald font-bold text-lg sm:text-xl leading-none">
-                      {ch.number}
-                    </span>
-                    <span className="block u-font-oswald text-[10px] tracking-[0.2em] mt-1 opacity-85">
-                      {ch.year}
-                    </span>
+                    <span className="block u-font-serif font-bold text-lg leading-none">{ch.number}</span>
+                    <span className="block text-[10px] font-semibold mt-1 opacity-85">{ch.year}</span>
                   </button>
                 );
               })}
@@ -110,54 +104,41 @@ export function StoryTimelineModal({ open, locale, onClose }: StoryTimelineModal
               spaceBetween={0}
               className="w-full"
             >
-              {chapters.map((ch, idx) => (
+              {chapters.map((ch) => (
                 <SwiperSlide key={ch.id}>
                   <div className="grid grid-cols-1 md:grid-cols-12 items-center p-6 sm:p-10 gap-8">
                     <div
-                      className="md:col-span-5 relative h-72 sm:h-80 flex items-end justify-center overflow-hidden border border-[#d4af37]/35"
+                      className="md:col-span-5 relative h-72 rounded-t-full rounded-b-2xl flex items-end justify-center overflow-hidden border-2 border-[#c99c4d]/40"
                       style={{
-                        background: `radial-gradient(circle at 50% 45%, ${
-                          idx % 2 === 0 ? 'rgba(255,26,36,0.4)' : 'rgba(212,175,55,0.35)'
-                        } 0%, #09090d 80%)`,
+                        background: `linear-gradient(180deg, ${ch.accent}33 0%, #f3e9d6 100%)`,
                       }}
                     >
-                      <span
-                        aria-hidden="true"
-                        className="absolute top-3 left-4 u-font-oswald font-bold text-7xl text-[#d4af37]/18 select-none"
-                      >
-                        {ch.year}
-                      </span>
                       <img
                         src={assetUrl(ch.image)}
                         alt={ch.title[locale]}
-                        className="relative z-10 h-[92%] w-auto object-contain object-bottom drop-shadow-[0_14px_24px_rgba(0,0,0,0.75)]"
+                        className="relative z-10 h-[92%] w-auto object-contain object-bottom"
                       />
                     </div>
 
-                    <div className="md:col-span-7 space-y-4">
+                    <div className="md:col-span-7 space-y-3.5">
                       <div className="flex items-center gap-3">
-                        <span className="u-bg-skew bg-[#ff1a24] text-white px-3.5 py-0.5 u-font-oswald text-xs tracking-[0.2em] font-bold">
-                          <span>
-                            {ch.number} • {ch.year}
-                          </span>
+                        <span className="rounded-full bg-[#42b9b2]/15 text-[#2a7f7c] px-3.5 py-0.5 text-xs font-bold">
+                          Babak {ch.number} • {ch.year}
                         </span>
-                        <span className="inline-flex items-center gap-1 u-font-oswald text-xs tracking-[0.2em] text-[#d4af37]">
-                          <MapPin className="w-3.5 h-3.5 text-[#ff3340]" />
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#5c4e52]">
+                          <MapPin className="w-3.5 h-3.5 text-[#7b1831]" />
                           <span>{ch.location}</span>
                         </span>
                       </div>
 
-                      <h4 className="u-font-oswald font-bold text-3xl sm:text-4xl tracking-[0.06em] text-gold-metallic">
+                      <h4 className="u-font-serif font-bold text-3xl sm:text-4xl text-[#7b1831]">
                         {ch.title[locale]}
                       </h4>
-                      <p className="text-lg font-bold text-[#ff3340]">{ch.headline[locale]}</p>
-                      <p className="text-sm sm:text-base text-[#f6f1e6]/80 leading-relaxed">
-                        {ch.body[locale]}
+                      <p className="u-font-serif italic font-semibold text-lg text-[#42b9b2]">
+                        {ch.headline[locale]}
                       </p>
-                      <p className="pt-2 u-font-oswald text-[11px] tracking-[0.24em] text-[#d4af37]/55">
-                        {locale === 'id'
-                          ? 'GESER / KLIK NOMOR BABAK DI ATAS UNTUK BERPINDAH'
-                          : 'SWIPE OR CLICK CHAPTER NUMBERS ABOVE TO NAVIGATE'}
+                      <p className="text-sm sm:text-base text-[#5c4e52] leading-relaxed">
+                        {ch.body[locale]}
                       </p>
                     </div>
                   </div>

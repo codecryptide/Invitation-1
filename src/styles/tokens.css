@@ -1,54 +1,48 @@
 /* ==========================================================================
-   BARA × SETIANI — BLACK × METALLIC GOLD × RED SABER (2.5D TBHX EDITION)
-   Ubah token warna di :root untuk menyesuaikan nuansa secara global.
+   BARA × SETIANI — "KABAR DARI LAUT" WATERCOLOR MARITIME HERITAGE TOKENS
+   Exact color system derived from the attached reference video:
+   Coral Pink, Seafoam Turquoise, Warm Cream Parchment, Woven Gold,
+   Deep Maroon Calligraphy & Starlit Indigo Night Sea.
    ========================================================================== */
 
 :root {
-  /* Core Obsidian Black Surfaces */
-  --color-obsidian: #060608;
-  --color-obsidian-mid: #0c0c10;
-  --color-obsidian-card: #111117;
-  --color-obsidian-elevated: #171720;
+  /* Core Woven Tenun & Watercolor Palette */
+  --color-cream: #faf5eb;
+  --color-parchment: #f3e9d6;
+  --color-parchment-deep: #e6d6bc;
+  --color-coral: #e8848c;
+  --color-coral-soft: #f5b7be;
+  --color-turquoise: #42b9b2;
+  --color-turquoise-soft: #88ddd2;
+  --color-turquoise-deep: #2a7f7c;
+  --color-lavender: #c8badc;
+  --color-peach: #f5d3c4;
 
-  /* Imperial Metallic Gold Palette */
-  --color-gold-bright: #faebb2;
-  --color-gold: #d4af37;
-  --color-gold-warm: #e5c158;
-  --color-gold-deep: #99731e;
-  --color-gold-border: rgba(212, 175, 55, 0.34);
-  --color-gold-faint: rgba(212, 175, 55, 0.12);
+  /* Calligraphic Maroon & Antique Gold */
+  --color-maroon: #7b1831;
+  --color-maroon-bright: #98213f;
+  --color-gold: #c99c4d;
+  --color-gold-bright: #f2d48f;
+  --color-gold-deep: #8d682a;
 
-  /* Red Saber Laser Plasma Palette */
-  --color-saber-core: #ffe4e6;
-  --color-saber: #ff1a24;
-  --color-saber-hot: #ff3340;
-  --color-saber-deep: #a80010;
-  --color-saber-crimson: #2a0409;
-  --shadow-saber-sm: 0 0 10px rgba(255, 26, 36, 0.65), 0 0 24px rgba(255, 26, 36, 0.28);
-  --shadow-saber-lg: 0 0 14px rgba(255, 26, 36, 0.85), 0 0 36px rgba(255, 26, 36, 0.45), 0 0 64px rgba(168, 0, 16, 0.35);
-  --shadow-gold-sm: 0 0 14px rgba(212, 175, 55, 0.32);
+  /* Starlit Night Pier & Sea */
+  --color-night-top: #231c47;
+  --color-night-mid: #3a2d6b;
+  --color-night-deep: #15142d;
+  --color-sea-night: #1c4a57;
 
-  /* Crisp Neutrals */
-  --color-ivory: #f6f1e6;
+  /* Readable Editorial Inks */
+  --color-ink: #2c2428;
+  --color-ink-soft: #5c4e52;
   --color-white: #ffffff;
-  --color-muted: rgba(246, 241, 230, 0.72);
 
-  /* Typography */
-  --font-display: "Oswald", "Noto Sans JP", sans-serif;
-  --font-body: "Plus Jakarta Sans", "Noto Sans JP", sans-serif;
-  --font-mono-ui: "Roboto", "Oswald", sans-serif;
-
-  /* Fluid Scaling Token */
-  --vw-min: 1200;
-
-  /* Signature TBHX Geometry Angles */
-  --skew-roster: -36.4deg;
-  --skew-roster-counter: 36.4deg;
-  --skew-pill: -25deg;
-  --skew-list: -10deg;
+  /* Typography (Romantic Maritime Editorial + Calligraphy) */
+  --font-script: "Great Vibes", "Cormorant Garamond", cursive;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
 
   /* Strict Z-Index Layering */
-  --z-bg-stroke: 1;
+  --z-bg: 1;
   --z-particles: 2;
   --z-content: 10;
   --z-hud: 100;
@@ -56,11 +50,4 @@
   --z-hud-top: 175;
   --z-modal: 220;
   --z-preloader: 300;
-  --z-cursor: 400;
-}
-
-@media screen and (max-width: 768px) {
-  :root {
-    --vw-min: 750;
-  }
 }
